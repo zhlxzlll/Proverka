@@ -1,0 +1,3677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Квиз: Основы избирательного права — Личные комнаты</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --ring: rgba(37, 99, 235, 0.22);
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #bbf7d0;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --gold: #f59e0b;
+      --silver: #94a3b8;
+      --bronze: #d97706;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --tap-min: 44px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Шапка */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Карточки и сетки */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-block {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .app-shell {
+        padding: 12px 12px 44px;
+      }
+      .card {
+        padding: 20px 16px;
+        border-radius: 14px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Типографика */
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      color: var(--text-muted);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Бейджи */
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .status-waiting {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .status-live {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-offline {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* Кнопки и поля */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--tap-min);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-subtle);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .text-input,
+    .select-input,
+    .readonly-url {
+      width: 100%;
+      min-height: var(--tap-min);
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .readonly-url:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .readonly-url {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+    }
+
+    .code-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1.5px dashed var(--primary);
+      color: var(--primary-hover);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Расширенный конструктор персонажа (только для комнат) */
+    .avatar-builder {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 120px;
+      padding-top: 6px;
+    }
+
+    .avatar-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar-circle.sm {
+      width: 40px;
+      height: 40px;
+      border-width: 2px;
+    }
+
+    .avatar-controls {
+      flex: 1 1 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 23, 42, 0.15);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--text);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary);
+      transform: scale(1.12);
+    }
+
+    .chip-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Список участников */
+    .participants-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .participant-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .participant-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .participant-role {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+    }
+
+    .participant-role.member {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Таймер и бонус скорости в раунде */
+    .round-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .speed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-hover);
+    }
+
+    /* Подиум 1-2-3 места и общий лидерборд */
+    @keyframes podiumRise {
+      0% {
+        opacity: 0;
+        transform: translateY(36px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes crownFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: end;
+      gap: 12px;
+      margin: 20px 0 24px;
+      padding-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .podium-grid {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+    }
+
+    .podium-card {
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: podiumRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .podium-card.place-1 {
+      order: 2;
+      min-height: 245px;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px -8px rgba(245, 158, 11, 0.28);
+      animation-delay: 0.45s;
+    }
+
+    .podium-card.place-2 {
+      order: 1;
+      min-height: 210px;
+      border-color: var(--silver);
+      animation-delay: 0.2s;
+    }
+
+    .podium-card.place-3 {
+      order: 3;
+      min-height: 190px;
+      border-color: var(--bronze);
+      animation-delay: 0.05s;
+    }
+
+    @media (max-width: 600px) {
+      .podium-card.place-1 { order: 1; min-height: auto; }
+      .podium-card.place-2 { order: 2; min-height: auto; }
+      .podium-card.place-3 { order: 3; min-height: auto; }
+    }
+
+    .medal-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .place-1 .medal-badge {
+      background: #fef3c7;
+      color: #b45309;
+      animation: crownFloat 2.2s ease-in-out infinite;
+    }
+
+    .place-2 .medal-badge {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .place-3 .medal-badge {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .leaderboard-table th {
+      background: var(--surface-subtle);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .leaderboard-table tr.me-row {
+      background: var(--primary-soft);
+    }
+
+    /* Финальная картинка в конце квиза */
+    .final-photo-box {
+      margin-top: 28px;
+      padding: 20px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+
+    .final-photo-box img {
+      max-width: 280px;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      display: inline-block;
+    }
+
+    /* Алерты и пустые состояния */
+    .alert-box {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      margin-top: 12px;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .alert-warning {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+    }
+
+    /* Прогресс и вопросы */
+    .progress-header {
+      margin-bottom: 20px;
+    }
+
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-points {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .q-prompt {
+      font-size: 1.14rem;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: var(--tap-min);
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-item input[type="radio"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table.match-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 500px;
+    }
+
+    table.match-table th,
+    table.match-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.match-table th {
+      background: var(--surface-subtle);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    table.match-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .q-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Результаты */
+    .score-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .stat-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .review-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 26px 0 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .review-item.ok {
+      border-left-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .review-item.partial {
+      border-left-color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .review-item.wrong {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .review-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .review-line {
+      margin: 4px 0;
+      font-size: 0.93rem;
+    }
+
+    .field-error {
+      border-color: var(--danger) !important;
+      background: var(--danger-soft) !important;
+    }
+
+
+    .loading-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--primary-hover);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(37, 99, 235, 0.25);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spinRing 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .btn-copy-ok {
+      border-color: var(--success-border) !important;
+      background: var(--success-soft) !important;
+      color: var(--success) !important;
+    }
+
+    .pass-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .pass-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .pass-row .text-input {
+      flex: 1 1 auto;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">РБ</span>
+        <span>Квиз: Основы избирательного права · Комнаты</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="ws-status-badge" class="status-badge status-live">Комнаты готовы</span>
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-to-rooms">Комната</button>
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-restart-top">В главное меню</button>
+      </div>
+    </header>
+
+    <!-- ЭКРАН 1: ГЛАВНОЕ МЕНЮ И ОНЛАЙН-КОМНАТЫ -->
+    <section id="screen-start" class="card" aria-labelledby="start-title">
+      <div class="meta-pills">
+        <span class="pill">15 вопросов</span>
+        <span class="pill">Одиночный и командный режим</span>
+        <span class="pill">Бонус за скорость в комнатах</span>
+      </div>
+      <h1 id="start-title">Основы избирательного права</h1>
+      <p class="lead">
+        Проверьте знания по правовому регулированию выборов, референдумов и принципов избирательного права в Республике Беларусь — самостоятельно или в онлайн-комнате.
+      </p>
+
+      <div class="section-block">
+        <strong>Как работают онлайн-комнаты:</strong>
+        <ul style="margin: 8px 0 0; padding-left: 20px;">
+          <li>Создатель комнаты получает случайный код и ссылку-приглашение, а тест запускается только по его кнопке.</li>
+          <li>Вопросы подаются в случайном неповторяющемся порядке сразу без задержек.</li>
+          <li>За быстрый правильный ответ начисляются <strong>бонусные очки за скорость</strong>.</li>
+          <li>В конце отображается <strong>лидерборд и пьедестал 1–2–3 места</strong>, а создатель комнаты дополнительно видит полную сводку по всем игрокам.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <label for="quiz-public-url" class="field-label">Ссылка на страницу квиза (только для чтения)</label>
+        <div class="actions-row" style="margin-top: 6px;">
+          <input type="text" id="quiz-public-url" class="readonly-url" readonly aria-readonly="true" style="flex: 1 1 240px;" />
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-url">Скопировать ссылку</button>
+        </div>
+        <div id="copy-feedback" class="muted hidden" role="status" style="color: var(--success); font-weight: 600; margin-top: 6px;">
+          Ссылка скопирована в буфер обмена
+        </div>
+      </div>
+
+      <div class="actions-row" style="margin-bottom: 24px;">
+        <button type="button" class="btn btn-primary" id="btn-start">Начать квиз самостоятельно</button>
+        <button type="button" class="btn btn-secondary hidden" id="btn-resume">Продолжить одиночный проход</button>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 24px 0;" />
+
+      <h2>Онлайн-комнаты</h2>
+      <p class="muted" style="margin-top: 0; margin-bottom: 14px;">
+        Настройте своего персонажа (только для игры в комнатах), создайте комнату со случайным кодом или войдите в существующую.
+      </p>
+
+      <!-- РАСШИРЕННЫЙ КОНСТРУКТОР ПЕРСОНАЖА (ТОЛЬКО ДЛЯ КОМНАТ) -->
+      <div class="avatar-builder" aria-label="Создание персонажа для комнаты">
+        <div class="avatar-preview-wrap">
+          <div id="avatar-preview" class="avatar-circle"></div>
+          <span class="muted" style="font-size: 0.82rem; font-weight: 600;">Ваш аватар</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-random-avatar">Случайный</button>
+        </div>
+        <div class="avatar-controls">
+          <div>
+            <div class="field-label" style="margin-bottom: 4px;">Цвет фона</div>
+            <div class="swatch-row" id="avatar-colors"></div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom: 4px;">Тон кожи</div>
+            <div class="swatch-row" id="avatar-skins"></div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom: 4px;">Причёска / головной убор</div>
+            <div class="swatch-row" id="avatar-hats"></div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom: 4px;">Глаза / очки</div>
+            <div class="swatch-row" id="avatar-eyes"></div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom: 4px;">Выражение лица</div>
+            <div class="swatch-row" id="avatar-mouths"></div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom: 4px;">Одежда / аксессуар</div>
+            <div class="swatch-row" id="avatar-outfits"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Создать личную комнату -->
+        <div class="section-block" style="margin-bottom: 0;">
+          <h3>Создать личную комнату</h3>
+          <div class="field-group">
+            <label for="host-name-input" class="field-label">Ваше имя (ведущий)</label>
+            <input type="text" id="host-name-input" class="text-input" placeholder="Например, Анна" maxlength="40" />
+          </div>
+          <div class="field-group">
+            <label for="room-title-input" class="field-label">Название комнаты</label>
+            <input type="text" id="room-title-input" class="text-input" placeholder="Например, 11 «А» — Викторина" maxlength="80" />
+          </div>
+          <div class="field-group">
+            <label for="custom-room-code-input" class="field-label">Свой код комнаты (4–20 символов)</label>
+            <input type="text" id="custom-room-code-input" class="text-input" placeholder="Например, PRAVO2026 (или оставьте пустым)" maxlength="20" style="text-transform: uppercase; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;" />
+            <span class="muted" style="font-size: 0.8rem;">Латинские буквы и цифры. Если не указать — сгенерируется автоматически.</span>
+          </div>
+          <div class="field-group">
+            <label for="custom-room-password-input" class="field-label">Пароль комнаты (обязательно)</label>
+            <div class="pass-row">
+              <input type="password" id="custom-room-password-input" class="text-input" placeholder="Придумайте пароль для входа" maxlength="40" autocomplete="new-password" />
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-create-pass" aria-label="Показать или скрыть пароль">Показать</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-create-room" style="width: 100%;">
+            Создать комнату
+          </button>
+        </div>
+
+        <!-- Присоединиться к комнате -->
+        <div class="section-block" style="margin-bottom: 0;">
+          <h3>Присоединиться к комнате</h3>
+          <div class="field-group">
+            <label for="guest-name-input" class="field-label">Ваше имя</label>
+            <input type="text" id="guest-name-input" class="text-input" placeholder="Например, Максим" maxlength="40" />
+          </div>
+          <div class="field-group">
+            <label for="room-code-input" class="field-label">Код комнаты или ссылка</label>
+            <input type="text" id="room-code-input" class="text-input" placeholder="Например, PRAVO2026 или ссылка" maxlength="220" />
+          </div>
+          <div class="field-group">
+            <label for="room-password-input" class="field-label">Пароль комнаты</label>
+            <div class="pass-row">
+              <input type="password" id="room-password-input" class="text-input" placeholder="Введите пароль комнаты" maxlength="40" autocomplete="current-password" />
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-join-pass" aria-label="Показать или скрыть пароль">Показать</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-join-room" style="width: 100%;">
+            Войти в комнату
+          </button>
+        </div>
+      </div>
+
+      <div id="lobby-error" class="alert-box alert-error hidden" role="alert"></div>
+    </section>
+
+    <!-- ЭКРАН 1.5: КОМНАТА ОЖИДАНИЯ -->
+    <section id="screen-room" class="card hidden" aria-labelledby="room-title-heading">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px;">
+        <div>
+          <span class="status-badge status-waiting" id="room-status-badge">Ожидаем начала</span>
+          <h2 id="room-title-heading" style="margin-top: 10px;">Комната</h2>
+          <p class="muted" id="room-host-label" style="margin: 4px 0 0;"></p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-leave-room">Выйти из комнаты</button>
+      </div>
+
+      <div class="section-block">
+        <div class="grid-2" style="gap: 14px; align-items: center;">
+          <div>
+            <div class="field-label" style="margin-bottom: 6px;">Код личной комнаты</div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span id="room-code-value" class="code-display">------</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-code">Копировать код</button>
+            </div>
+            <div id="room-host-password-box" class="hidden" style="margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class="muted" style="font-size: 0.86rem;">Пароль комнаты:</span>
+              <span id="room-password-value" class="pass-badge">••••••</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-room-pass">Показать</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-pass">Копировать пароль</button>
+            </div>
+          </div>
+          <div>
+            <label for="room-invite-url" class="field-label">Ссылка для приглашения</label>
+            <div class="actions-row" style="margin-top: 6px;">
+              <input type="text" id="room-invite-url" class="readonly-url" readonly aria-readonly="true" style="flex: 1 1 180px;" />
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-invite">Копировать</button>
+            </div>
+          </div>
+        </div>
+        <div id="room-copy-feedback" class="muted hidden" role="status" style="color: var(--success); font-weight: 600; margin-top: 8px;"></div>
+      </div>
+
+      <div id="host-disconnect-banner" class="alert-box alert-warning hidden" role="status">
+        <strong>Ведущий отключился от комнаты.</strong> Тест не запустится автоматически. Вы можете подождать переподключения ведущего или нажать «Выйти из комнаты», чтобы вернуться в главное меню.
+      </div>
+
+      <div class="section-block">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h3 style="margin: 0;">Участники (<span id="participants-count">0</span>)</h3>
+          <span class="muted" id="sync-mode-hint"></span>
+        </div>
+        <ul id="participants-list" class="participants-list"></ul>
+        <div id="participants-empty" class="empty-state hidden">Пока в комнате никого нет.</div>
+      </div>
+
+      <div id="host-controls" class="actions-row hidden">
+        <button type="button" class="btn btn-primary" id="btn-host-start-quiz">Начать тест</button>
+        <button type="button" class="btn btn-secondary" id="btn-host-close-room">Закрыть комнату</button>
+        <span class="muted">Вопросы будут идти сразу без прокрутки в случайном неповторяющемся порядке.</span>
+      </div>
+      <div id="room-reconnect-banner" class="alert-box alert-warning hidden" role="status">
+        <strong>Соединение с комнатой прервано.</strong> Действия заблокированы до восстановления связи.
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reconnect-room" style="margin-left:8px;">Повторить подключение</button>
+      </div>
+
+      <div id="guest-wait-message" class="section-block hidden" style="margin-bottom: 0;">
+        <strong>Ожидаем начала</strong>
+        <p class="muted" style="margin: 4px 0 0;">Тест запустит ведущий комнаты. Отвечайте быстрее, чтобы получить бонус за скорость!</p>
+      </div>
+
+      <div id="room-loading" class="loading-banner hidden" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="room-loading-text">Подключаемся к комнате и синхронизируем участников...</span>
+      </div>
+      <div id="room-error" class="alert-box alert-error hidden" role="alert"></div>
+    </section>
+
+    <!-- ЭКРАН 2: ПРОХОЖДЕНИЕ КВИЗА -->
+    <section id="screen-quiz" class="card hidden" aria-live="polite">
+      <div class="progress-header">
+        <div class="progress-top">
+          <span id="progress-label">Вопрос 1 из 15</span>
+          <span class="muted" id="progress-answered">Отвечено: 0 из 15</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Панель скорости (показывается только в комнатах) -->
+      <div id="room-round-hud" class="round-hud hidden">
+        <span class="speed-pill">⚡ Бонус за скорость: <strong id="speed-bonus-live">+100</strong> очков</span>
+        <span class="muted" id="round-elapsed-text">Время ответа: 0.0 с</span>
+      </div>
+
+      <div class="q-meta">
+        <span class="q-tag" id="q-type-badge">Множественный выбор</span>
+        <span class="q-points" id="q-points-badge">1 балл</span>
+      </div>
+
+      <p class="q-prompt" id="q-prompt"></p>
+      <div id="q-body"></div>
+      <div id="q-error" class="alert-box alert-error hidden" role="alert"></div>
+
+      <div class="q-nav">
+        <button type="button" class="btn btn-secondary" id="btn-prev">Назад</button>
+        <button type="button" class="btn btn-primary" id="btn-next">Далее</button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 3: РЕЗУЛЬТАТЫ, ЛИДЕРБОРД И ФИНАЛЬНАЯ КАРТИНКА -->
+    <section id="screen-result" class="card hidden" aria-labelledby="result-title">
+      <h2 id="result-title">Итоги прохождения квиза</h2>
+      <p class="lead" id="result-summary-text"></p>
+
+      <!-- Блок подиума 1-2-3 (только для комнат) -->
+      <div id="room-podium-section" class="hidden">
+        <h3>Пьедестал лидеров (1–2–3 место)</h3>
+        <div class="podium-grid" id="podium-grid"></div>
+      </div>
+
+      <!-- Личная статистика игрока / одиночного прохождения -->
+      <div class="score-banner">
+        <div class="stat-card">
+          <div class="stat-value" id="res-score">0 / 18</div>
+          <div class="stat-label" id="res-score-label">Общий результат (баллы)</div>
+        </div>
+        <div class="stat-card hidden" id="stat-speed-card">
+          <div class="stat-value" id="res-speed-bonus" style="color: var(--warning);">+0</div>
+          <div class="stat-label">Бонус за скорость</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="res-percent">0%</div>
+          <div class="stat-label">Точность ответов</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="res-correct-count" style="color: var(--success);">0</div>
+          <div class="stat-label">Правильных ответов</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="res-wrong-count" style="color: var(--danger);">0</div>
+          <div class="stat-label">Неправильных / неполных</div>
+        </div>
+      </div>
+
+      <!-- Лидерборд участников -->
+      <div id="room-leaderboard-section" class="section-block hidden">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <h3 style="margin: 0;" id="leaderboard-heading">Лидерборд комнаты</h3>
+          <span class="pill" id="leaderboard-role-badge">Рейтинг игроков</span>
+        </div>
+        <div class="table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr id="leaderboard-thead-row"></tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="btn-retry">Пройти ещё раз</button>
+        <button type="button" class="btn btn-secondary hidden" id="btn-back-to-room-lobby">Вернуться в комнату</button>
+      </div>
+
+      <div class="review-header-row">
+        <h3 style="margin: 0;">Разбор ваших ответов</h3>
+        <div class="filter-pills" role="group" aria-label="Фильтр вопросов в разборе">
+          <button type="button" class="filter-btn active" data-filter="all">Все (15)</button>
+          <button type="button" class="filter-btn" data-filter="wrong">С ошибками</button>
+          <button type="button" class="filter-btn" data-filter="ok">Верные</button>
+        </div>
+      </div>
+
+      <div id="review-list" class="review-list"></div>
+
+      <!-- Модальное окно ввода пароля при входе по ссылке -->
+      <div id="invite-password-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="invite-modal-title">
+        <div class="modal-card">
+          <h3 id="invite-modal-title" style="margin-top: 0;">Вход в личную комнату</h3>
+          <p class="muted" id="invite-modal-desc" style="margin-top: 0; margin-bottom: 14px;">
+            Введите ваше имя и пароль, который задал создатель комнаты.
+          </p>
+          <div class="field-group">
+            <label for="modal-guest-name" class="field-label">Ваше имя</label>
+            <input type="text" id="modal-guest-name" class="text-input" placeholder="Например, Максим" maxlength="40" />
+          </div>
+          <div class="field-group">
+            <label for="modal-room-password" class="field-label">Пароль комнаты</label>
+            <input type="password" id="modal-room-password" class="text-input" placeholder="Введите пароль комнаты" maxlength="40" />
+          </div>
+          <div id="modal-pass-error" class="alert-box alert-error hidden" role="alert" style="margin-top: 0; margin-bottom: 12px;"></div>
+          <div class="actions-row" style="justify-content: flex-end;">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-modal-cancel">Отмена</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-modal-submit">Войти в комнату</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Картинка в конце квиза -->
+      <div class="final-photo-box">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAGkAaQDASIAAhEBAxEB/8QAHQABAAEFAQEBAAAAAAAAAAAAAAUDBAYHCAIBCf/EAEcQAAEDAgQDBgMGBAQGAAUFAAECAxEABAUSITEGQVEHEyJhcYEUkaEIIzJCsdEVweHwJDNS8RY0Q2JyghdTkrLCJURkc6L/xAAZAQEBAQEBAQAAAAAAAAAAAAAAAQIDBAX/xAAjEQEBAQEAAgIDAQADAQAAAAAAARECEiEDMRNBUWEEIjJx/9oADAMBAAIRAxEAPwDqmlKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKUClKicf4rwbhm3L2K4gxbACQhSvEr0G9BLUrQ/FX2orSyW5b4DhDly4BLbz5hCvYfvWuMY+0j2h4ks/BqtsOaPJhgKIEa6qmteNYvcdfzFfMyf9Q+dcIYl2ndoWLOq7ziLFQlUbOFIOvQbelWJ4r41LxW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" alt="Финальное изображение квиза" />
+      </div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* ================= 1. ВОПРОСЫ И ОЦЕНКА ================= */
+      const QUESTIONS = [
+        {
+          id: 1, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Какой нормативный правовой акт регулирует порядок проведения выборов и референдумов в Беларуси?",
+          options: ["Гражданский кодекс", "Уголовный кодекс", "Избирательный кодекс", "Трудовой кодекс"],
+          correctIndex: 2
+        },
+        {
+          id: 2, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "С какого возраста гражданин Республики Беларусь приобретает право избирать?",
+          options: ["С 16 лет", "Достигший ко дню или в день выборов 18 лет", "Достигший ко дню или в день выборов 21 года", "С 25 лет"],
+          correctIndex: 1
+        },
+        {
+          id: 3, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Кто имеет право участвовать в выборах в Республике Беларусь?",
+          options: [
+            "Все лица, проживающие на территории Беларуси, обладающие избирательным правом",
+            "Только граждане Республики Беларусь, достигшие 18 лет и обладающие избирательным правом",
+            "Граждане, достигшие ко дню или в день выборов 16 лет"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: 4, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Что означает принцип тайного голосования?",
+          options: [
+            "Результаты выборов не публикуются",
+            "Избиратель обязан сообщить комиссии о своём выборе",
+            "Контроль за волеизъявлением избирателя во время голосования запрещается",
+            "Голосование проводится без избирательных комиссий"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: 5, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Кто не имеет права участвовать в выборах согласно законодательству Беларуси?",
+          options: [
+            "Все граждане Республики достигшие ко дню или в день выборов 18 лет",
+            "Работающие на государственных должностях граждане",
+            "Граждане, признанные судом недееспособными, и лица, содержащиеся по приговору суда в местах лишения свободы",
+            "Лица, содержащиеся по приговору суда в местах лишения свободы"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: 6, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Что означает принцип всеобщего избирательного права?",
+          options: [
+            "Все граждане обязаны голосовать",
+            "Право избирать предоставляется гражданам, достигшим 18 лет, при отсутствии предусмотренных законом ограничений",
+            "Голосовать могут только лица, постоянно проживающие на территории Республики Беларусь"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: 7, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Что означает принцип равного избирательного права?",
+          options: [
+            "Каждый избиратель имеет один голос",
+            "Некоторые граждане имеют два голоса",
+            "Количество голосов зависит от возраста",
+            "Голоса депутатов имеют больший вес"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: 8, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Что означает принцип гласности при проведении выборов?",
+          options: [
+            "При голосовании любой желающий может участвовать в подсчете голосов избирателей",
+            "Подготовка и проведение выборов осуществляются открыто и гласно",
+            "Проведение избирательной кампании исключительно посредством официальных государственных средств массовой информации",
+            "Граждане могут показывать свою заполненную бюллетень в социальных сетях"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: 9, type: "gap_single", typeLabel: "Заполнить пробел", points: 1,
+          prompt: "Минимальный возраст, установленный для кандидата на должность Президента Республики Беларусь, составляет (лет):",
+          blanks: [{ key: "a", label: "Ваш ответ", placeholder: "Введите число", accepted: ["40"], displayCorrect: "40" }]
+        },
+        {
+          id: 10, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Что означает принцип свободных выборов?",
+          options: [
+            "Гражданин обязан голосовать за предложенного кандидата",
+            "Избиратель самостоятельно решает, участвовать ли ему в выборах и за кого голосовать",
+            "Голосовать можно только по месту работы",
+            "Выборы могут проводиться раз в пять лет, а могут проводиться по инициативе ВНС чаще одного раза в год"
+          ],
+          correctIndex: 1
+        },
+        {
+          id: 11, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Решение, принятое на республиканском референдуме, может быть изменено или отменено только Президентом Республики Беларусь.",
+          options: ["Да", "Нет"],
+          correctIndex: 1
+        },
+        {
+          id: 12, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Что означает принцип прямого избирательного права?",
+          options: [
+            "Депутаты избираются гражданами непосредственно",
+            "Депутатов Палаты представителей избирают депутаты Местных Советов депутатов",
+            "Депутатов всех уровней назначает Президент по предварительному согласию Президиума ВНС",
+            "Депутатов всех уровней назначает ВНС по предварительному согласию Президиума ВНС"
+          ],
+          correctIndex: 0
+        },
+        {
+          id: 13, type: "single", typeLabel: "Множественный выбор", points: 1,
+          prompt: "Кто избирает Президента Республики Беларусь?",
+          options: [
+            "Национальное собрание Республики Беларусь",
+            "Конституционный Суд",
+            "Граждане Республики Беларусь непосредственно",
+            "Центральная избирательная комиссия"
+          ],
+          correctIndex: 2
+        },
+        {
+          id: 14, type: "gap_double_unordered", typeLabel: "Заполнить пробел", points: 2,
+          prompt: "Виды референдумов, предусмотренные законодательством Республики Беларусь:",
+          blanks: [
+            { key: "first", label: "Первый вид референдума", placeholder: "Введите первый вид" },
+            { key: "second", label: "Второй вид референдума", placeholder: "Введите второй вид" }
+          ],
+          acceptedGroups: [["республиканские", "республиканский"], ["местные", "местный"]],
+          displayCorrect: "Республиканские и местные (в любом порядке)"
+        },
+        {
+          id: 15, type: "table_match", typeLabel: "Заполнить таблицу", points: 3,
+          prompt: "Заполните таблицу, выбрав правильные названия ветвей власти для каждого описания (Законодательная, Исполнительная, Судебная)",
+          choices: ["Законодательная", "Исполнительная", "Судебная"],
+          rows: [
+            { key: "a", description: "Разрабатывает, принимает и изменяет законы, по которым живет государство", slotLabel: "Ветвь власти", correctValue: "Законодательная" },
+            { key: "b", description: "Разрешает правовые споры, защищает права граждан и следит за соблюдением законов, вынося приговоры и решения", slotLabel: "Ветвь власти", correctValue: "Судебная" },
+            { key: "c", description: "Организует практическое исполнение принятых законов и управляет повседневными делами страны", slotLabel: "Ветвь власти", correctValue: "Исполнительная" }
+          ]
+        }
+      ];
+
+      const QUESTIONS_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+      const TOTAL_POINTS = QUESTIONS.reduce((acc, q) => acc + q.points, 0);
+      const STORAGE_KEY = "by_elections_quiz_state_v7";
+
+      function normalizeText(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/ё/g, "е")
+          .replace(/[.,!?;:()«»"']/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function shuffleArray(items) {
+        const arr = items.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function createDefaultOrder() {
+        return QUESTIONS.map(q => q.id);
+      }
+
+      function createEmptyAnswers() {
+        return {
+          1: null, 2: null, 3: null, 4: null, 5: null, 6: null, 7: null, 8: null,
+          9: { a: "" },
+          10: null, 11: null, 12: null, 13: null,
+          14: { first: "", second: "" },
+          15: { a: "", b: "", c: "" }
+        };
+      }
+
+      function isValidOrder(order) {
+        if (!Array.isArray(order) || order.length !== QUESTIONS.length) return false;
+        const set = new Set(order);
+        return set.size === QUESTIONS.length && QUESTIONS.every(q => set.has(q.id));
+      }
+
+      function isQuestionAnswered(q, ans) {
+        if (!q) return false;
+        if (q.type === "single") return typeof ans === "number" && ans >= 0 && ans < q.options.length;
+        if (q.type === "gap_single") return Boolean(ans && String(ans.a || "").trim());
+        if (q.type === "gap_double_unordered") return Boolean(ans && String(ans.first || "").trim() && String(ans.second || "").trim());
+        if (q.type === "table_match") return Boolean(ans && String(ans.a || "").trim() && String(ans.b || "").trim() && String(ans.c || "").trim());
+        return false;
+      }
+
+      function evaluateQuestion(q, ans) {
+        if (q.type === "single") {
+          const ok = ans === q.correctIndex;
+          return {
+            earned: ok ? q.points : 0, max: q.points, status: ok ? "ok" : "wrong",
+            userText: typeof ans === "number" && q.options[ans] ? q.options[ans] : "Не отвечено",
+            correctText: q.options[q.correctIndex]
+          };
+        }
+        if (q.type === "gap_single") {
+          const ok = q.blanks[0].accepted.map(normalizeText).includes(normalizeText(ans?.a));
+          return {
+            earned: ok ? q.points : 0, max: q.points, status: ok ? "ok" : "wrong",
+            userText: String(ans?.a || "").trim() || "Не отвечено",
+            correctText: q.blanks[0].displayCorrect
+          };
+        }
+        if (q.type === "gap_double_unordered") {
+          const f = String(ans?.first || "").trim();
+          const s = String(ans?.second || "").trim();
+          const matched = new Set();
+          [normalizeText(f), normalizeText(s)].forEach(val => {
+            if (!val) return;
+            q.acceptedGroups.forEach((group, idx) => {
+              if (!matched.has(idx) && group.map(normalizeText).includes(val)) matched.add(idx);
+            });
+          });
+          const count = matched.size;
+          return {
+            earned: count, max: q.points,
+            status: count === 2 ? "ok" : count === 1 ? "partial" : "wrong",
+            userText: (f || s) ? `${f || "—"}, ${s || "—"}` : "Не отвечено",
+            correctText: q.displayCorrect
+          };
+        }
+        if (q.type === "table_match") {
+          let rightCount = 0;
+          const uParts = [];
+          const cParts = [];
+          for (const row of q.rows) {
+            const uVal = String(ans?.[row.key] || "").trim();
+            if (uVal === row.correctValue) rightCount += 1;
+            uParts.push(`${row.description}: ${uVal || "—"}`);
+            cParts.push(`${row.description}: ${row.correctValue}`);
+          }
+          return {
+            earned: rightCount, max: q.points,
+            status: rightCount === q.rows.length ? "ok" : rightCount > 0 ? "partial" : "wrong",
+            userText: uParts.join(" | "),
+            correctText: cParts.join(" | ")
+          };
+        }
+        return { earned: 0, max: q.points, status: "wrong", userText: "", correctText: "" };
+      }
+
+      /* ================= 2. РАСШИРЕННЫЙ КОНСТРУКТОР ПЕРСОНАЖА ================= */
+      const AVATAR_COLORS = [
+        "#2563eb", "#16a34a", "#d97706", "#dc2626", "#7c3aed",
+        "#0891b2", "#db2777", "#4f46e5", "#059669", "#ea580c", "#1e293b"
+      ];
+      const AVATAR_SKINS = [
+        { id: "#fde68a", label: "Светлый" },
+        { id: "#fed7aa", label: "Персиковый" },
+        { id: "#f5d0a9", label: "Тёплый" },
+        { id: "#d99b66", label: "Смуглый" },
+        { id: "#8d5524", label: "Тёмный" },
+        { id: "#a7f3d0", label: "Инопланетянин" }
+      ];
+      const AVATAR_HATS = [
+        { id: "none", label: "Без шапки" },
+        { id: "hair_short", label: "Короткая" },
+        { id: "hair_spiky", label: "Ирокез" },
+        { id: "cap", label: "Кепка" },
+        { id: "beanie", label: "Бини" },
+        { id: "crown", label: "Корона" },
+        { id: "grad", label: "Магистр" },
+        { id: "headphones", label: "Наушники" }
+      ];
+      const AVATAR_EYES = [
+        { id: "normal", label: "Обычные" },
+        { id: "glasses", label: "Очки" },
+        { id: "cool", label: "Солнцезащитные" },
+        { id: "wink", label: "Подмигивание" },
+        { id: "stars", label: "Звёзды" },
+        { id: "cyber", label: "Кибер-визор" }
+      ];
+      const AVATAR_MOUTHS = [
+        { id: "smile", label: "Улыбка" },
+        { id: "grin", label: "Широкая улыбка" },
+        { id: "cat", label: "Котик :3" },
+        { id: "surprised", label: "Удивление" },
+        { id: "serious", label: "Серьёзный" }
+      ];
+      const AVATAR_OUTFITS = [
+        { id: "tee", label: "Футболка" },
+        { id: "tie", label: "Галстук" },
+        { id: "hoodie", label: "Худи" },
+        { id: "bowtie", label: "Бабочка" },
+        { id: "medal", label: "Медаль" }
+      ];
+
+      const avatarConfig = {
+        color: AVATAR_COLORS[0],
+        skin: AVATAR_SKINS[0].id,
+        hat: "hair_short",
+        eyes: "normal",
+        mouth: "smile",
+        outfit: "tee"
+      };
+
+      function renderAvatarSvg(cfg, size = 88) {
+        const c = cfg?.color || AVATAR_COLORS[0];
+        const skin = cfg?.skin || "#fde68a";
+        const hat = cfg?.hat || "none";
+        const eyes = cfg?.eyes || "normal";
+        const mouth = cfg?.mouth || "smile";
+        const outfit = cfg?.outfit || "tee";
+
+        let outfitSvg = `<path d="M14 72 C16 54, 56 54, 58 72 Z" fill="rgba(255,255,255,0.32)"/>`;
+        if (outfit === "tie") {
+          outfitSvg = `<path d="M14 72 C16 54, 56 54, 58 72 Z" fill="#f8fafc"/><polygon points="36,54 33,61 36,71 39,61" fill="#dc2626"/>`;
+        } else if (outfit === "hoodie") {
+          outfitSvg = `<path d="M13 72 C15 53, 57 53, 59 72 Z" fill="#1e293b"/><line x1="36" y1="54" x2="36" y2="72" stroke="#94a3b8" stroke-width="1.8"/>`;
+        } else if (outfit === "bowtie") {
+          outfitSvg = `<path d="M14 72 C16 54, 56 54, 58 72 Z" fill="#334155"/><polygon points="29,55 36,58 29,61" fill="#f59e0b"/><polygon points="43,55 36,58 43,61" fill="#f59e0b"/>`;
+        } else if (outfit === "medal") {
+          outfitSvg = `<path d="M14 72 C16 54, 56 54, 58 72 Z" fill="rgba(255,255,255,0.3)"/><polyline points="30,54 36,63 42,54" fill="none" stroke="#ef4444" stroke-width="2.5"/><circle cx="36" cy="65" r="4.5" fill="#facc15" stroke="#b45309" stroke-width="1"/>`;
+        }
+
+        let hatSvg = "";
+        if (hat === "hair_short") {
+          hatSvg = `<path d="M20 34 C20 18, 52 18, 52 34 C48 25, 24 25, 20 34 Z" fill="#1e293b"/>`;
+        } else if (hat === "hair_spiky") {
+          hatSvg = `<polygon points="21,31 24,16 30,24 36,13 42,24 48,16 51,31" fill="#7c2d12"/>`;
+        } else if (hat === "cap") {
+          hatSvg = `<path d="M21 27 C21 15, 51 15, 51 27 Z" fill="#1e293b"/><rect x="19" y="25" width="38" height="4.5" rx="2" fill="#0f172a"/>`;
+        } else if (hat === "beanie") {
+          hatSvg = `<path d="M20 29 C20 14, 52 14, 52 29 Z" fill="#dc2626"/><rect x="19" y="25" width="34" height="5" rx="2.5" fill="#b91c1c"/><circle cx="36" cy="13" r="4" fill="#fef2f2"/>`;
+        } else if (hat === "crown") {
+          hatSvg = `<polygon points="22,26 25,13 32,20 36,11 40,20 47,13 50,26" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>`;
+        } else if (hat === "grad") {
+          hatSvg = `<polygon points="36,10 15,19 36,27 57,19" fill="#0f172a"/><rect x="26" y="22" width="20" height="5" fill="#1e293b"/><line x1="52" y1="20" x2="52" y2="32" stroke="#facc15" stroke-width="2"/>`;
+        } else if (hat === "headphones") {
+          hatSvg = `<path d="M18 37 C18 16, 54 16, 54 37" fill="none" stroke="#0f172a" stroke-width="3.5"/><rect x="15" y="31" width="6" height="13" rx="3" fill="#334155"/><rect x="51" y="31" width="6" height="13" rx="3" fill="#334155"/>`;
+        }
+
+        let eyesSvg = `<circle cx="30" cy="36" r="2.6" fill="#0f172a"/><circle cx="42" cy="36" r="2.6" fill="#0f172a"/>`;
+        if (eyes === "glasses") {
+          eyesSvg = `<rect x="23" y="32" width="11" height="8" rx="2" fill="#fff" stroke="#0f172a" stroke-width="2"/><rect x="38" y="32" width="11" height="8" rx="2" fill="#fff" stroke="#0f172a" stroke-width="2"/><line x1="34" y1="36" x2="38" y2="36" stroke="#0f172a" stroke-width="2"/>`;
+        } else if (eyes === "cool") {
+          eyesSvg = `<rect x="22" y="32" width="12" height="7.5" rx="1.5" fill="#0f172a"/><rect x="38" y="32" width="12" height="7.5" rx="1.5" fill="#0f172a"/><line x1="34" y1="35" x2="38" y2="35" stroke="#0f172a" stroke-width="2.2"/>`;
+        } else if (eyes === "wink") {
+          eyesSvg = `<circle cx="30" cy="36" r="2.6" fill="#0f172a"/><path d="M39 36 Q42 33 45 36" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+        } else if (eyes === "stars") {
+          eyesSvg = `<polygon points="30,31 31.5,34.5 35,35 32.2,37.3 33,41 30,39 27,41 27.8,37.3 25,35 28.5,34.5" fill="#f59e0b"/><polygon points="42,31 43.5,34.5 47,35 44.2,37.3 45,41 42,39 39,41 39.8,37.3 37,35 40.5,34.5" fill="#f59e0b"/>`;
+        } else if (eyes === "cyber") {
+          eyesSvg = `<rect x="22" y="32" width="28" height="7" rx="3.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.8"/>`;
+        }
+
+        let mouthSvg = `<path d="M29 45 Q36 51 43 45" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+        if (mouth === "grin") {
+          mouthSvg = `<path d="M28 44 Q36 53 44 44 Z" fill="#fff" stroke="#0f172a" stroke-width="2"/>`;
+        } else if (mouth === "cat") {
+          mouthSvg = `<path d="M30 45 Q33 49 36 45 Q39 49 42 45" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+        } else if (mouth === "surprised") {
+          mouthSvg = `<circle cx="36" cy="46" r="3.5" fill="#0f172a"/>`;
+        } else if (mouth === "serious") {
+          mouthSvg = `<line x1="30" y1="46" x2="42" y2="46" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>`;
+        }
+
+        return `<svg width="${size}" height="${size}" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" style="background:${c};display:block;">
+          ${outfitSvg}
+          <circle cx="36" cy="38" r="16.5" fill="${skin}"/>
+          ${eyesSvg}
+          ${mouthSvg}
+          ${hatSvg}
+        </svg>`;
+      }
+
+      function initAvatarBuilder() {
+        const preview = document.getElementById("avatar-preview");
+        const colorsEl = document.getElementById("avatar-colors");
+        const skinsEl = document.getElementById("avatar-skins");
+        const hatsEl = document.getElementById("avatar-hats");
+        const eyesEl = document.getElementById("avatar-eyes");
+        const mouthsEl = document.getElementById("avatar-mouths");
+        const outfitsEl = document.getElementById("avatar-outfits");
+
+        function updatePreview() {
+          preview.innerHTML = renderAvatarSvg(avatarConfig, 88);
+        }
+
+        function renderChips(container, items, key) {
+          container.innerHTML = "";
+          items.forEach(item => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip-btn" + (avatarConfig[key] === item.id ? " active" : "");
+            btn.textContent = item.label;
+            btn.dataset.val = item.id;
+            btn.addEventListener("click", () => {
+              avatarConfig[key] = item.id;
+              container.querySelectorAll(".chip-btn").forEach(b => b.classList.toggle("active", b.dataset.val === avatarConfig[key]));
+              updatePreview();
+            });
+            container.appendChild(btn);
+          });
+        }
+
+        function renderSwatches(container, colors, key) {
+          container.innerHTML = "";
+          colors.forEach(col => {
+            const val = typeof col === "string" ? col : col.id;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "swatch-btn" + (avatarConfig[key] === val ? " active" : "");
+            btn.style.backgroundColor = val;
+            btn.dataset.val = val;
+            btn.setAttribute("aria-label", typeof col === "string" ? `Цвет ${val}` : col.label);
+            btn.addEventListener("click", () => {
+              avatarConfig[key] = val;
+              container.querySelectorAll(".swatch-btn").forEach(b => b.classList.toggle("active", b.dataset.val === avatarConfig[key]));
+              updatePreview();
+            });
+            container.appendChild(btn);
+          });
+        }
+
+        function syncAllControls() {
+          renderSwatches(colorsEl, AVATAR_COLORS, "color");
+          renderSwatches(skinsEl, AVATAR_SKINS, "skin");
+          renderChips(hatsEl, AVATAR_HATS, "hat");
+          renderChips(eyesEl, AVATAR_EYES, "eyes");
+          renderChips(mouthsEl, AVATAR_MOUTHS, "mouth");
+          renderChips(outfitsEl, AVATAR_OUTFITS, "outfit");
+          updatePreview();
+        }
+
+        document.getElementById("btn-random-avatar").addEventListener("click", () => {
+          avatarConfig.color = AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)];
+          avatarConfig.skin = AVATAR_SKINS[Math.floor(Math.random() * AVATAR_SKINS.length)].id;
+          avatarConfig.hat = AVATAR_HATS[Math.floor(Math.random() * AVATAR_HATS.length)].id;
+          avatarConfig.eyes = AVATAR_EYES[Math.floor(Math.random() * AVATAR_EYES.length)].id;
+          avatarConfig.mouth = AVATAR_MOUTHS[Math.floor(Math.random() * AVATAR_MOUTHS.length)].id;
+          avatarConfig.outfit = AVATAR_OUTFITS[Math.floor(Math.random() * AVATAR_OUTFITS.length)].id;
+          syncAllControls();
+        });
+
+        syncAllControls();
+      }
+
+      /* ================= 3. КРОСС-УСТРОЙСТВЕННЫЕ ЛИЧНЫЕ КОМНАТЫ С КОДОМ И ПАРОЛЕМ ================= */
+      const CLIENT_ID = "usr_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      const PEER_PREFIX = "by_quiz_room_2026_";
+      const ROOM_SESSION_KEY = "by_quiz_room_session_v2";
+      const SIGNAL_CHANNEL = "by_quiz_rooms_channel_v6";
+      const ROOM_STATES = {
+        WAITING: "waiting",
+        STARTING: "starting",
+        IN_PROGRESS: "in_progress",
+        CLOSED: "closed",
+        LEADER_DISCONNECTED: "leader_disconnected"
+      };
+
+      let isCreatingRoom = false;
+      let isStartingQuiz = false;
+      let roomPasswordVisible = false;
+      let pendingInviteContext = null;
+      let actionSeq = 0;
+      const handledActionIds = new Set();
+
+      function nextActionId(prefix) {
+        actionSeq += 1;
+        return `${CLIENT_ID}_${prefix}_${actionSeq}_${Date.now().toString(36)}`;
+      }
+
+      function hashPassword(plain, salt = "by_quiz_salt_2026") {
+        const str = `${salt}:${String(plain || "")}`;
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 ^= ch;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= (ch + i * 17);
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
+      }
+
+      function sanitizeCustomCode(raw) {
+        return String(raw || "")
+          .toUpperCase()
+          .replace(/[^A-Z0-9_-]/g, "")
+          .slice(0, 20);
+      }
+
+      function generateRandomRoomCode(length = 6) {
+        const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const bytes = new Uint8Array(length);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(bytes);
+        } else {
+          for (let i = 0; i < length; i++) bytes[i] = Math.floor(Math.random() * 256);
+        }
+        let code = "";
+        for (let i = 0; i < length; i++) {
+          code += alphabet[bytes[i] % alphabet.length];
+        }
+        return code;
+      }
+
+      function encodeRoomPayload(roomData) {
+        try {
+          const hostObj = roomData.participants.find(p => p.isHost) || {};
+          const compact = {
+            c: roomData.code,
+            t: roomData.title,
+            h: roomData.hostId,
+            hn: hostObj.name || "Ведущий",
+            ha: hostObj.avatar || avatarConfig,
+            ph: roomData.passwordHash || "",
+            o: roomData.questionOrder
+          };
+          const json = JSON.stringify(compact);
+          return btoa(unescape(encodeURIComponent(json)));
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function decodeRoomPayload(encoded) {
+        if (!encoded) return null;
+        try {
+          const json = decodeURIComponent(escape(atob(encoded)));
+          const c = JSON.parse(json);
+          if (!c || !c.c) return null;
+          const hostId = String(c.h || "host_remote");
+          return {
+            code: String(c.c).toUpperCase(),
+            title: String(c.t || `Комната ${c.c}`),
+            passwordHash: String(c.ph || ""),
+            hostId,
+            hostToken: null,
+            hostConnected: true,
+            status: ROOM_STATES.WAITING,
+            startedAt: 0,
+            questionOrder: isValidOrder(c.o) ? c.o : shuffleArray(createDefaultOrder()),
+            createdAt: Date.now(),
+            lastActionId: null,
+            participants: [
+              {
+                id: hostId,
+                name: String(c.hn || "Ведущий"),
+                isHost: true,
+                connected: true,
+                reconnecting: false,
+                joinedAt: Date.now(),
+                avatar: c.ha || avatarConfig,
+                baseScore: 0,
+                speedBonus: 0,
+                totalScore: 0,
+                finished: false
+              }
+            ]
+          };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveRoomSession(code, isHost, hostToken = null, roomPasswordPlain = "", verifiedPassHash = "") {
+        try {
+          if (!code) {
+            sessionStorage.removeItem(ROOM_SESSION_KEY);
+            return;
+          }
+          sessionStorage.setItem(ROOM_SESSION_KEY, JSON.stringify({
+            code: String(code).toUpperCase(),
+            isHost: Boolean(isHost),
+            hostToken: isHost ? hostToken : null,
+            roomPasswordPlain: isHost ? String(roomPasswordPlain || "") : "",
+            verifiedPassHash: String(verifiedPassHash || ""),
+            clientId: CLIENT_ID
+          }));
+        } catch (_) {}
+      }
+
+      function loadRoomSession() {
+        try {
+          const raw = sessionStorage.getItem(ROOM_SESSION_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.code) return null;
+          return parsed;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function clearRoomSession() {
+        try {
+          sessionStorage.removeItem(ROOM_SESSION_KEY);
+        } catch (_) {}
+      }
+
+      const state = {
+        screen: "start",
+        currentIndex: 0,
+        questionOrder: createDefaultOrder(),
+        answers: createEmptyAnswers(),
+        reviewFilter: "all",
+        room: null,
+        connectionLost: false,
+        roundStartTime: 0,
+        roundSpeedBonuses: {},
+        roundBasePoints: {}
+      };
+
+      let peerInstance = null;
+      let hostConnections = [];
+      let guestHostConn = null;
+      let p2pConnected = false;
+      let hudTimerId = null;
+      const bc = ("BroadcastChannel" in window) ? new BroadcastChannel(SIGNAL_CHANNEL) : null;
+
+      function destroyPeerNetwork() {
+        hostConnections.forEach(c => { try { c.close(); } catch (_) {} });
+        hostConnections = [];
+        if (guestHostConn) {
+          try { guestHostConn.close(); } catch (_) {}
+          guestHostConn = null;
+        }
+        if (peerInstance) {
+          try { peerInstance.destroy(); } catch (_) {}
+          peerInstance = null;
+        }
+        p2pConnected = false;
+        setWsBadge("status-live", "Комнаты готовы");
+      }
+
+      function getLocalRoomsStore() {
+        try {
+          return JSON.parse(localStorage.getItem("by_quiz_rooms_db_v6") || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveLocalRoomsStore(db) {
+        try {
+          localStorage.setItem("by_quiz_rooms_db_v6", JSON.stringify(db));
+        } catch (_) {}
+      }
+
+      function toPublicRoomView(roomData) {
+        if (!roomData) return null;
+        const { hostToken, passwordHash, roomPasswordPlain, ...safeRoom } = roomData;
+        return {
+          ...safeRoom,
+          hasPassword: Boolean(passwordHash),
+          participants: Array.isArray(roomData.participants)
+            ? roomData.participants.map(p => ({ ...p, avatar: p.avatar ? { ...p.avatar } : { ...avatarConfig } }))
+            : []
+        };
+      }
+
+      function broadcastRoomState(roomData) {
+        if (!roomData) return;
+        const db = getLocalRoomsStore();
+        db[roomData.code] = roomData;
+        saveLocalRoomsStore(db);
+
+        const publicView = toPublicRoomView(roomData);
+        if (bc) {
+          bc.postMessage({ type: "room_updated", code: roomData.code, room: publicView });
+        }
+
+        if (roomData.hostId === CLIENT_ID && hostConnections.length > 0) {
+          const payload = { type: "room_state", room: publicView };
+          hostConnections = hostConnections.filter(conn => {
+            if (conn && conn.open) {
+              try { conn.send(payload); } catch (_) {}
+              return true;
+            }
+            return false;
+          });
+        }
+      }
+
+      function applyIncomingRoomState(roomData) {
+        if (!roomData || !roomData.code) return;
+        const db = getLocalRoomsStore();
+        const existing = db[roomData.code];
+        const merged = {
+          ...(existing || {}),
+          ...toPublicRoomView(roomData),
+          passwordHash: existing?.passwordHash || roomData.passwordHash || "",
+          hostToken: existing?.hostToken || null
+        };
+        db[roomData.code] = merged;
+        saveLocalRoomsStore(db);
+        syncRoomFromStore(roomData.code);
+      }
+
+      if (bc) {
+        bc.addEventListener("message", (ev) => {
+          if (ev.data?.type === "room_updated" && ev.data.code) {
+            if (state.room && ev.data.code === state.room.code) {
+              if (ev.data.room) applyIncomingRoomState(ev.data.room);
+              else syncRoomFromStore(state.room.code);
+            }
+          }
+        });
+      }
+
+      window.addEventListener("storage", (ev) => {
+        if (ev.key === "by_quiz_rooms_db_v6" && state.room) {
+          syncRoomFromStore(state.room.code);
+        }
+      });
+
+      function verifyHostAuthority(roomData, actorId, providedToken) {
+        if (!roomData || !actorId) return false;
+        if (roomData.hostId !== actorId) return false;
+        if (roomData.hostToken && (!providedToken || roomData.hostToken !== providedToken)) return false;
+        const hostEntry = (roomData.participants || []).find(p => p.id === actorId);
+        return Boolean(hostEntry && hostEntry.isHost);
+      }
+
+      function serverStartRoomQuiz(code, actorId, providedToken, actionId) {
+        if (actionId) {
+          if (handledActionIds.has(actionId)) return { ok: true, duplicate: true };
+          handledActionIds.add(actionId);
+        }
+        const db = getLocalRoomsStore();
+        const r = db[code];
+        if (!r) return { error: "Комната не существует." };
+        if (r.status === ROOM_STATES.CLOSED) return { error: "Комната уже закрыта." };
+        if (!verifyHostAuthority(r, actorId, providedToken)) {
+          return { error: "Отклонено: начать тест может только ведущий комнаты." };
+        }
+        if (r.status === ROOM_STATES.IN_PROGRESS || r.status === ROOM_STATES.STARTING) {
+          return { ok: true, alreadyStarted: true, room: r };
+        }
+        if (r.status !== ROOM_STATES.WAITING && r.status !== ROOM_STATES.LEADER_DISCONNECTED) {
+          return { error: "Недопустимое состояние комнаты для запуска теста." };
+        }
+
+        r.status = ROOM_STATES.STARTING;
+        broadcastRoomState(r);
+
+        r.status = ROOM_STATES.IN_PROGRESS;
+        r.startedAt = Date.now();
+        r.lastActionId = actionId || nextActionId("start");
+        if (!isValidOrder(r.questionOrder)) {
+          r.questionOrder = shuffleArray(createDefaultOrder());
+        }
+        broadcastRoomState(r);
+        return { ok: true, room: r };
+      }
+
+      function serverCloseRoom(code, actorId, providedToken, actionId) {
+        if (actionId && handledActionIds.has(actionId)) return { ok: true, duplicate: true };
+        if (actionId) handledActionIds.add(actionId);
+
+        const db = getLocalRoomsStore();
+        const r = db[code];
+        if (!r) return { error: "Комната не существует." };
+        if (!verifyHostAuthority(r, actorId, providedToken)) {
+          return { error: "Отклонено: закрыть комнату может только ведущий." };
+        }
+        if (r.status === ROOM_STATES.CLOSED) return { ok: true, room: r };
+
+        r.status = ROOM_STATES.CLOSED;
+        r.lastActionId = actionId || nextActionId("close");
+        broadcastRoomState(r);
+        return { ok: true, room: r };
+      }
+
+      function serverLeaveRoom(code, actorId, isHostLeaving, actionId) {
+        if (actionId && handledActionIds.has(actionId)) return { ok: true, duplicate: true };
+        if (actionId) handledActionIds.add(actionId);
+
+        const db = getLocalRoomsStore();
+        const r = db[code];
+        if (!r) return { ok: true };
+
+        r.participants = (r.participants || []).filter(p => p.id !== actorId);
+
+        if (isHostLeaving && r.hostId === actorId) {
+          r.hostConnected = false;
+          if (r.status === ROOM_STATES.WAITING) {
+            r.status = ROOM_STATES.LEADER_DISCONNECTED;
+          } else if (r.status === ROOM_STATES.IN_PROGRESS) {
+            r.status = ROOM_STATES.IN_PROGRESS;
+          }
+        }
+        broadcastRoomState(r);
+        return { ok: true, room: r };
+      }
+
+      function setupHostPeer(code) {
+        destroyPeerNetwork();
+        if (typeof Peer === "undefined") return;
+        try {
+          peerInstance = new Peer(PEER_PREFIX + code);
+          peerInstance.on("open", () => {
+            p2pConnected = true;
+            state.connectionLost = false;
+            setWsBadge("status-live", "Комната в сети (все устройства)");
+            renderRoomScreen();
+          });
+          peerInstance.on("connection", (conn) => {
+            hostConnections.push(conn);
+            conn.on("data", (msg) => {
+              if (!msg || typeof msg !== "object") return;
+              const db = getLocalRoomsStore();
+              const r = db[code];
+              if (!r) return;
+
+              if (msg.type === "join_request" && msg.participant) {
+                if (r.status === ROOM_STATES.CLOSED) {
+                  try { conn.send({ type: "join_rejected", reason: "Комната уже закрыта." }); } catch (_) {}
+                  return;
+                }
+                if (r.status === ROOM_STATES.IN_PROGRESS || r.status === ROOM_STATES.STARTING) {
+                  try { conn.send({ type: "join_rejected", reason: "Тест уже начался. Вход для новых участников закрыт." }); } catch (_) {}
+                  return;
+                }
+                if (r.passwordHash && msg.passwordHash !== r.passwordHash) {
+                  try { conn.send({ type: "join_rejected", reason: "Неверный пароль комнаты." }); } catch (_) {}
+                  return;
+                }
+
+                const p = msg.participant;
+                const existing = r.participants.find(x => x.id === p.id);
+                if (existing) {
+                  existing.name = String(p.name || existing.name).slice(0, 40);
+                  existing.avatar = p.avatar || existing.avatar;
+                  existing.connected = true;
+                  existing.reconnecting = false;
+                } else {
+                  r.participants.push({
+                    id: String(p.id),
+                    name: String(p.name || "Участник").slice(0, 40),
+                    isHost: false,
+                    connected: true,
+                    reconnecting: false,
+                    joinedAt: Date.now(),
+                    avatar: p.avatar || { ...avatarConfig },
+                    baseScore: 0,
+                    speedBonus: 0,
+                    totalScore: 0,
+                    finished: false
+                  });
+                }
+                try { conn.send({ type: "join_accepted", room: toPublicRoomView(r) }); } catch (_) {}
+                broadcastRoomState(r);
+                syncRoomFromStore(code);
+              } else if (msg.type === "sync_request") {
+                try { conn.send({ type: "room_state", room: toPublicRoomView(r) }); } catch (_) {}
+              } else if (msg.type === "start_quiz_request") {
+                const res = serverStartRoomQuiz(code, msg.actorId, msg.hostToken, msg.actionId);
+                if (res.error) {
+                  try { conn.send({ type: "action_error", reason: res.error }); } catch (_) {}
+                } else {
+                  syncRoomFromStore(code);
+                }
+              } else if (msg.type === "close_room_request") {
+                const res = serverCloseRoom(code, msg.actorId, msg.hostToken, msg.actionId);
+                if (res.error) {
+                  try { conn.send({ type: "action_error", reason: res.error }); } catch (_) {}
+                } else {
+                  syncRoomFromStore(code);
+                }
+              } else if (msg.type === "update_score" && msg.participant) {
+                const target = r.participants.find(x => x.id === msg.participant.id);
+                if (target) {
+                  target.baseScore = Number(msg.participant.baseScore) || 0;
+                  target.speedBonus = Number(msg.participant.speedBonus) || 0;
+                  target.totalScore = Number(msg.participant.totalScore) || 0;
+                  target.finished = Boolean(msg.participant.finished);
+                  target.connected = true;
+                  target.reconnecting = false;
+                  broadcastRoomState(r);
+                  syncRoomFromStore(code);
+                }
+              } else if (msg.type === "leave_room" && msg.clientId) {
+                serverLeaveRoom(code, msg.clientId, false, msg.actionId);
+                syncRoomFromStore(code);
+              }
+            });
+            conn.on("close", () => {
+              hostConnections = hostConnections.filter(c => c !== conn);
+            });
+          });
+          peerInstance.on("disconnected", () => {
+            p2pConnected = false;
+            setWsBadge("status-waiting", "Переподключение...");
+          });
+          peerInstance.on("error", () => {
+            setWsBadge("status-live", "Локальный режим");
+          });
+        } catch (_) {}
+      }
+
+      function setupGuestPeer(code, participant, passHash, onAccepted, onRejected) {
+        destroyPeerNetwork();
+        if (typeof Peer === "undefined") return;
+        let settled = false;
+        try {
+          peerInstance = new Peer();
+          peerInstance.on("open", () => {
+            const conn = peerInstance.connect(PEER_PREFIX + code, { reliable: true });
+            guestHostConn = conn;
+            conn.on("open", () => {
+              p2pConnected = true;
+              state.connectionLost = false;
+              setWsBadge("status-live", "Подключено к комнате");
+              conn.send({ type: "join_request", participant, passwordHash: passHash });
+            });
+            conn.on("data", (msg) => {
+              if (!msg || typeof msg !== "object") return;
+              if (msg.type === "join_accepted" && msg.room) {
+                settled = true;
+                applyIncomingRoomState(msg.room);
+                if (onAccepted) onAccepted(msg.room);
+              } else if (msg.type === "room_state" && msg.room) {
+                if (!settled) settled = true;
+                applyIncomingRoomState(msg.room);
+                if (onAccepted) onAccepted(msg.room);
+              } else if (msg.type === "join_rejected" && onRejected) {
+                settled = true;
+                onRejected(msg.reason || "Не удалось войти в комнату.");
+              } else if (msg.type === "action_error" && msg.reason) {
+                showRoomError(msg.reason);
+              }
+            });
+            conn.on("close", () => {
+              p2pConnected = false;
+              const db = getLocalRoomsStore();
+              const r = db[code];
+              if (r && r.status === ROOM_STATES.WAITING) {
+                r.hostConnected = false;
+                r.status = ROOM_STATES.LEADER_DISCONNECTED;
+                broadcastRoomState(r);
+              }
+              setWsBadge("status-offline", "Связь с ведущим потеряна");
+              if (state.room && state.room.code === code) {
+                if (state.room.status !== ROOM_STATES.IN_PROGRESS) {
+                  state.room.hostConnected = false;
+                  state.room.status = ROOM_STATES.LEADER_DISCONNECTED;
+                }
+                if (state.screen === "room") renderRoomScreen();
+              }
+            });
+          });
+          peerInstance.on("disconnected", () => {
+            p2pConnected = false;
+            state.connectionLost = true;
+            setWsBadge("status-waiting", "Переподключение...");
+            renderRoomScreen();
+          });
+          peerInstance.on("error", () => {
+            if (!settled && onRejected) {
+              settled = true;
+              onRejected("Не удалось подключиться к комнате с другого устройства. Проверьте код комнаты или попросите ведущего открыть комнату.");
+            }
+          });
+        } catch (_) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            screen: state.screen,
+            currentIndex: state.currentIndex,
+            questionOrder: state.questionOrder,
+            answers: state.answers
+          }));
+        } catch (_) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return;
+          if (isValidOrder(parsed.questionOrder)) state.questionOrder = parsed.questionOrder;
+          if (parsed.answers && typeof parsed.answers === "object") {
+            const base = createEmptyAnswers();
+            for (const q of QUESTIONS) {
+              if (q.type === "single") base[q.id] = typeof parsed.answers[q.id] === "number" ? parsed.answers[q.id] : null;
+              else if (q.type === "gap_single") base[q.id] = { a: String(parsed.answers[q.id]?.a || "") };
+              else if (q.type === "gap_double_unordered") base[q.id] = { first: String(parsed.answers[q.id]?.first || ""), second: String(parsed.answers[q.id]?.second || "") };
+              else if (q.type === "table_match") base[q.id] = { a: String(parsed.answers[q.id]?.a || ""), b: String(parsed.answers[q.id]?.b || ""), c: String(parsed.answers[q.id]?.c || "") };
+            }
+            state.answers = base;
+          }
+          if (typeof parsed.currentIndex === "number" && parsed.currentIndex >= 0 && parsed.currentIndex < QUESTIONS.length) {
+            state.currentIndex = parsed.currentIndex;
+          }
+          if (["start", "quiz", "result"].includes(parsed.screen)) {
+            state.screen = parsed.screen;
+          }
+        } catch (_) {}
+      }
+
+      function setWsBadge(mode, label) {
+        const badge = document.getElementById("ws-status-badge");
+        badge.classList.remove("status-waiting", "status-live", "status-offline");
+        badge.classList.add(mode);
+        badge.textContent = label;
+      }
+
+      function showLobbyError(msg) {
+        const el = document.getElementById("lobby-error");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      }
+
+      function clearLobbyError() {
+        const el = document.getElementById("lobby-error");
+        el.textContent = "";
+        el.classList.add("hidden");
+      }
+
+      function showRoomError(msg) {
+        const el = document.getElementById("room-error");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      }
+
+      function setRoomLoading(visible, text = "Синхронизация состояния комнаты...") {
+        const box = document.getElementById("room-loading");
+        const label = document.getElementById("room-loading-text");
+        if (!box || !label) return;
+        label.textContent = text;
+        box.classList.toggle("hidden", !visible);
+      }
+
+      function clearRoomError() {
+        const el = document.getElementById("room-error");
+        el.textContent = "";
+        el.classList.add("hidden");
+      }
+
+      function parseJoinInput(rawInput) {
+        const val = String(rawInput || "").trim();
+        if (!val) return { code: "", embeddedRoom: null };
+        try {
+          const url = new URL(val);
+          const fromParam = url.searchParams.get("room");
+          const dataParam = url.searchParams.get("d");
+          if (fromParam) {
+            return {
+              code: sanitizeCustomCode(fromParam),
+              embeddedRoom: decodeRoomPayload(dataParam)
+            };
+          }
+        } catch (_) {}
+        return {
+          code: sanitizeCustomCode(val),
+          embeddedRoom: null
+        };
+      }
+
+      function createRoomRecord(hostName, title, customCodeRaw, passwordPlain) {
+        const db = getLocalRoomsStore();
+        let code = sanitizeCustomCode(customCodeRaw);
+        if (!code) {
+          code = generateRandomRoomCode(6);
+          let guard = 0;
+          while (db[code] && guard < 20) {
+            code = generateRandomRoomCode(6);
+            guard += 1;
+          }
+        } else if (db[code] && db[code].status !== ROOM_STATES.CLOSED && db[code].hostId !== CLIENT_ID) {
+          return { error: `Комната с кодом «${code}» уже занята.` };
+        }
+
+        const passwordHash = hashPassword(passwordPlain);
+        const hostToken = "tok_" + Math.random().toString(36).slice(2, 14);
+        const uniqueOrder = shuffleArray(createDefaultOrder());
+        const roomData = {
+          code,
+          title,
+          passwordHash,
+          roomPasswordPlain: passwordPlain,
+          hostId: CLIENT_ID,
+          hostToken,
+          hostConnected: true,
+          status: ROOM_STATES.WAITING,
+          startedAt: 0,
+          questionOrder: uniqueOrder,
+          createdAt: Date.now(),
+          lastActionId: null,
+          participants: [
+            {
+              id: CLIENT_ID,
+              name: hostName,
+              isHost: true,
+              connected: true,
+              reconnecting: false,
+              joinedAt: Date.now(),
+              avatar: { ...avatarConfig },
+              baseScore: 0,
+              speedBonus: 0,
+              totalScore: 0,
+              finished: false
+            }
+          ]
+        };
+        broadcastRoomState(roomData);
+        saveRoomSession(code, true, hostToken, passwordPlain, passwordHash);
+        setupHostPeer(code);
+        return { room: roomData };
+      }
+
+      function joinRoomRecord(code, guestName, passwordPlain, embeddedRoom = null, onDone) {
+        const db = getLocalRoomsStore();
+        const localRoom = db[code];
+        const candidateRoom = localRoom || (embeddedRoom && embeddedRoom.code === code ? embeddedRoom : null);
+        const enteredHash = hashPassword(passwordPlain);
+
+        if (candidateRoom) {
+          if (candidateRoom.status === ROOM_STATES.CLOSED) {
+            if (onDone) onDone({ error: "Эта комната уже закрыта ведущим." });
+            return;
+          }
+          if (candidateRoom.status === ROOM_STATES.IN_PROGRESS || candidateRoom.status === ROOM_STATES.STARTING) {
+            if (onDone) onDone({ error: "Тест в этой комнате уже начался. Вход для новых участников закрыт." });
+            return;
+          }
+          if (candidateRoom.passwordHash && candidateRoom.passwordHash !== enteredHash) {
+            if (onDone) onDone({ error: "Неверный пароль комнаты. Проверьте пароль и попробуйте снова." });
+            return;
+          }
+        }
+
+        const myParticipant = {
+          id: CLIENT_ID,
+          name: guestName,
+          isHost: false,
+          connected: true,
+          reconnecting: false,
+          joinedAt: Date.now(),
+          avatar: { ...avatarConfig },
+          baseScore: 0,
+          speedBonus: 0,
+          totalScore: 0,
+          finished: false
+        };
+
+        if (localRoom && localRoom.hostId === CLIENT_ID) {
+          const existing = localRoom.participants.find(p => p.id === CLIENT_ID);
+          if (existing) {
+            existing.name = guestName;
+            existing.avatar = { ...avatarConfig };
+            existing.connected = true;
+          } else {
+            localRoom.participants.push(myParticipant);
+          }
+          broadcastRoomState(localRoom);
+          saveRoomSession(code, true, localRoom.hostToken, localRoom.roomPasswordPlain || passwordPlain, enteredHash);
+          if (onDone) onDone({ room: localRoom });
+          return;
+        }
+
+        if (localRoom) {
+          const existing = localRoom.participants.find(p => p.id === CLIENT_ID);
+          if (existing) {
+            existing.name = guestName;
+            existing.avatar = { ...avatarConfig };
+            existing.connected = true;
+            existing.reconnecting = false;
+          } else {
+            localRoom.participants.push(myParticipant);
+          }
+          broadcastRoomState(localRoom);
+        }
+
+        let acceptedOnce = false;
+        setupGuestPeer(
+          code,
+          myParticipant,
+          enteredHash,
+          (remoteRoom) => {
+            if (acceptedOnce) return;
+            acceptedOnce = true;
+            saveRoomSession(code, false, null, "", enteredHash);
+            if (onDone) onDone({ room: remoteRoom });
+          },
+          (reason) => {
+            if (acceptedOnce) return;
+            if (localRoom && (!localRoom.passwordHash || localRoom.passwordHash === enteredHash)) {
+              acceptedOnce = true;
+              saveRoomSession(code, false, null, "", enteredHash);
+              if (onDone) onDone({ room: localRoom });
+              return;
+            }
+            acceptedOnce = true;
+            destroyPeerNetwork();
+            if (onDone) onDone({ error: reason });
+          }
+        );
+
+        setTimeout(() => {
+          if (acceptedOnce) return;
+          if (localRoom && (!localRoom.passwordHash || localRoom.passwordHash === enteredHash)) {
+            acceptedOnce = true;
+            saveRoomSession(code, false, null, "", enteredHash);
+            if (onDone) onDone({ room: localRoom });
+          } else if (candidateRoom && candidateRoom.passwordHash && candidateRoom.passwordHash !== enteredHash) {
+            acceptedOnce = true;
+            destroyPeerNetwork();
+            if (onDone) onDone({ error: "Неверный пароль комнаты." });
+          } else {
+            acceptedOnce = true;
+            destroyPeerNetwork();
+            if (onDone) onDone({
+              error: "Не удалось найти комнату в сети. Убедитесь, что код введён верно и создатель комнаты уже открыл комнату."
+            });
+          }
+        }, 4500);
+      }
+
+      function syncRoomFromStore(code) {
+        const db = getLocalRoomsStore();
+        const roomData = db[code];
+        if (!roomData) {
+          if (state.room && state.room.code === code) {
+            destroyPeerNetwork();
+            clearRoomSession();
+            state.room = null;
+            showLobbyError("Комната была закрыта или удалена.");
+            switchScreen("start");
+          }
+          return;
+        }
+
+        const prevStatus = state.room ? state.room.status : ROOM_STATES.WAITING;
+        const isHost = roomData.hostId === CLIENT_ID;
+        state.room = {
+          ...toPublicRoomView(roomData),
+          roomPasswordPlain: isHost ? (roomData.roomPasswordPlain || loadRoomSession()?.roomPasswordPlain || "") : "",
+          isHost
+        };
+
+        if (roomData.status === ROOM_STATES.IN_PROGRESS && prevStatus !== ROOM_STATES.IN_PROGRESS) {
+          state.questionOrder = isValidOrder(roomData.questionOrder)
+            ? roomData.questionOrder.slice()
+            : createDefaultOrder();
+          state.answers = createEmptyAnswers();
+          state.currentIndex = 0;
+          state.roundSpeedBonuses = {};
+          state.roundBasePoints = {};
+          switchScreen("quiz");
+          return;
+        }
+
+        if (state.screen === "room") {
+          renderRoomScreen();
+        } else if (state.screen === "result" && state.room) {
+          renderRoomResultsPanels();
+        }
+      }
+
+      function restoreRoomSessionOnLoad() {
+        const session = loadRoomSession();
+        if (!session || !session.code) return false;
+        const db = getLocalRoomsStore();
+        const roomData = db[session.code];
+        const isHost = Boolean(session.isHost && roomData && roomData.hostId === CLIENT_ID);
+
+        if (isHost && roomData) {
+          roomData.hostConnected = true;
+          if (!roomData.roomPasswordPlain && session.roomPasswordPlain) {
+            roomData.roomPasswordPlain = session.roomPasswordPlain;
+          }
+          if (roomData.status === ROOM_STATES.LEADER_DISCONNECTED) {
+            roomData.status = ROOM_STATES.WAITING;
+          }
+          broadcastRoomState(roomData);
+          setupHostPeer(roomData.code);
+          state.room = {
+            ...toPublicRoomView(roomData),
+            roomPasswordPlain: roomData.roomPasswordPlain || session.roomPasswordPlain || "",
+            isHost: true
+          };
+          if (roomData.status === ROOM_STATES.IN_PROGRESS) {
+            if (isValidOrder(roomData.questionOrder)) state.questionOrder = roomData.questionOrder.slice();
+            switchScreen("quiz");
+          } else {
+            switchScreen("room");
+          }
+          return true;
+        }
+
+        if (roomData) {
+          const me = (roomData.participants || []).find(p => p.id === CLIENT_ID);
+          if (me) {
+            me.connected = true;
+            me.reconnecting = false;
+          }
+          broadcastRoomState(roomData);
+          setupGuestPeer(
+            roomData.code,
+            me || { id: CLIENT_ID, name: "Участник", avatar: { ...avatarConfig } },
+            session.verifiedPassHash || "",
+            null,
+            () => {}
+          );
+          state.room = {
+            ...toPublicRoomView(roomData),
+            roomPasswordPlain: "",
+            isHost: false
+          };
+          if (roomData.status === ROOM_STATES.IN_PROGRESS) {
+            if (isValidOrder(roomData.questionOrder)) state.questionOrder = roomData.questionOrder.slice();
+            switchScreen("quiz");
+          } else {
+            switchScreen("room");
+          }
+          return true;
+        }
+
+        clearRoomSession();
+        return false;
+      }
+
+      window.addEventListener("beforeunload", () => {
+        if (!state.room) return;
+        const db = getLocalRoomsStore();
+        const r = db[state.room.code];
+        if (!r) return;
+        if (r.hostId === CLIENT_ID) {
+          r.hostConnected = false;
+          if (r.status === ROOM_STATES.WAITING) {
+            r.status = ROOM_STATES.LEADER_DISCONNECTED;
+          }
+        }
+        const me = (r.participants || []).find(p => p.id === CLIENT_ID);
+        if (me) {
+          me.connected = false;
+          me.reconnecting = true;
+        }
+        broadcastRoomState(r);
+        if (guestHostConn && guestHostConn.open) {
+          try { guestHostConn.send({ type: "leave_room", clientId: CLIENT_ID, actionId: nextActionId("unload") }); } catch (_) {}
+        }
+      });
+
+      function buildInviteUrl(room) {
+        const base = window.location.href.split("?")[0].split("#")[0];
+        const payload = encodeRoomPayload(room);
+        return payload
+          ? `${base}?room=${encodeURIComponent(room.code)}&d=${encodeURIComponent(payload)}`
+          : `${base}?room=${encodeURIComponent(room.code)}`;
+      }
+
+      function renderRoomScreen() {
+        const room = state.room;
+        if (!room) return;
+
+        document.getElementById("room-title-heading").textContent = room.title || `Комната ${room.code}`;
+        document.getElementById("room-code-value").textContent = room.code;
+        document.getElementById("room-invite-url").value = buildInviteUrl(room);
+
+        const passBox = document.getElementById("room-host-password-box");
+        const passValEl = document.getElementById("room-password-value");
+        if (room.isHost) {
+          passBox.classList.remove("hidden");
+          const plainPass = room.roomPasswordPlain || loadRoomSession()?.roomPasswordPlain || "—";
+          passValEl.textContent = roomPasswordVisible ? plainPass : "•".repeat(Math.max(4, String(plainPass).length));
+          document.getElementById("btn-toggle-room-pass").textContent = roomPasswordVisible ? "Скрыть" : "Показать";
+        } else {
+          passBox.classList.add("hidden");
+        }
+
+        const hostPerson = (room.participants || []).find(p => p.isHost);
+        document.getElementById("room-host-label").textContent = hostPerson
+          ? `Ведущий комнаты: ${hostPerson.name}`
+          : "Комната активна";
+
+        const statusBadge = document.getElementById("room-status-badge");
+        statusBadge.classList.remove("status-waiting", "status-live", "status-offline");
+
+        if (room.status === ROOM_STATES.CLOSED) {
+          statusBadge.classList.add("status-offline");
+          statusBadge.textContent = "Комната закрыта";
+        } else if (room.status === ROOM_STATES.LEADER_DISCONNECTED || room.hostConnected === false) {
+          statusBadge.classList.add("status-offline");
+          statusBadge.textContent = "Ведущий отключился";
+        } else if (room.status === ROOM_STATES.IN_PROGRESS || room.status === ROOM_STATES.STARTING) {
+          statusBadge.classList.add("status-live");
+          statusBadge.textContent = "Тест идёт";
+        } else {
+          statusBadge.classList.add("status-waiting");
+          statusBadge.textContent = "Ожидаем начала";
+        }
+
+        const showHostDisconnect = !room.isHost && room.status !== ROOM_STATES.CLOSED && (room.status === ROOM_STATES.LEADER_DISCONNECTED || room.hostConnected === false);
+        document.getElementById("host-disconnect-banner").classList.toggle("hidden", !showHostDisconnect);
+
+        const reconnectBanner = document.getElementById("room-reconnect-banner");
+        reconnectBanner.classList.toggle("hidden", !state.connectionLost);
+
+        document.getElementById("sync-mode-hint").textContent = p2pConnected
+          ? "Кросс-устройственная связь активна"
+          : "Синхронизация в реальном времени";
+
+        const listEl = document.getElementById("participants-list");
+        const emptyEl = document.getElementById("participants-empty");
+        const participants = room.participants || [];
+        document.getElementById("participants-count").textContent = String(participants.length);
+        listEl.innerHTML = "";
+
+        if (participants.length === 0) {
+          emptyEl.textContent = "Пока в комнате никого нет.";
+          emptyEl.classList.remove("hidden");
+        } else if (participants.length === 1 && participants[0].isHost) {
+          emptyEl.textContent = "Пока никто не присоединился. Передайте участникам код комнаты и пароль.";
+          emptyEl.classList.remove("hidden");
+        } else {
+          emptyEl.classList.add("hidden");
+          participants.forEach(p => {
+            const li = document.createElement("li");
+            li.className = "participant-item";
+
+            const left = document.createElement("div");
+            left.className = "participant-left";
+
+            const av = document.createElement("span");
+            av.className = "avatar-circle sm";
+            av.innerHTML = renderAvatarSvg(p.avatar, 40);
+
+            let presenceText = "";
+            if (p.reconnecting) presenceText = " · Подключение…";
+            else if (p.connected === false) presenceText = " · Потеряна связь";
+            else presenceText = " · В комнате";
+
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = p.name + (p.id === CLIENT_ID ? " (вы)" : "") + presenceText;
+
+            left.append(av, nameSpan);
+
+            const roleSpan = document.createElement("span");
+            roleSpan.className = "participant-role" + (p.isHost ? "" : " member");
+            roleSpan.textContent = p.isHost ? "Ведущий" : "Участник";
+
+            li.append(left, roleSpan);
+            listEl.appendChild(li);
+          });
+        }
+
+        const hostControls = document.getElementById("host-controls");
+        const guestWait = document.getElementById("guest-wait-message");
+        const btnStartHost = document.getElementById("btn-host-start-quiz");
+        const btnCloseHost = document.getElementById("btn-host-close-room");
+
+        const isClosed = room.status === ROOM_STATES.CLOSED;
+        if (room.isHost) {
+          hostControls.classList.remove("hidden");
+          guestWait.classList.add("hidden");
+          btnStartHost.disabled = isStartingQuiz || state.connectionLost || isClosed || room.status === ROOM_STATES.IN_PROGRESS || room.status === ROOM_STATES.STARTING;
+          btnCloseHost.disabled = state.connectionLost || isClosed;
+        } else {
+          hostControls.classList.add("hidden");
+          guestWait.classList.remove("hidden");
+          guestWait.querySelector("strong").textContent = isClosed ? "Комната закрыта" : "Ожидаем начала";
+          guestWait.querySelector("p").textContent = isClosed
+            ? "Ведущий закрыл эту комнату. Вход новых участников и запуск теста недоступны."
+            : "Ожидаем начала теста. Запустить тест может ведущий.";
+        }
+      }
+
+      /* ================= 4. БОНУС СКОРОСТИ И СИНХРОНИЗАЦИЯ ОЧКОВ ================= */
+      function computeSpeedBonus(elapsedSec, isFullOrPartialCorrect) {
+        if (!isFullOrPartialCorrect) return 0;
+        const clamped = Math.max(0, Math.min(25, elapsedSec));
+        return Math.max(10, Math.round(100 - (clamped / 25) * 90));
+      }
+
+      function startRoundHudTimer() {
+        if (hudTimerId) {
+          clearInterval(hudTimerId);
+          hudTimerId = null;
+        }
+        const hud = document.getElementById("room-round-hud");
+        if (!state.room) {
+          hud.classList.add("hidden");
+          return;
+        }
+        hud.classList.remove("hidden");
+        state.roundStartTime = performance.now();
+
+        hudTimerId = setInterval(() => {
+          const elapsedSec = (performance.now() - state.roundStartTime) / 1000;
+          const potentialBonus = computeSpeedBonus(elapsedSec, true);
+          document.getElementById("speed-bonus-live").textContent = `+${potentialBonus}`;
+          document.getElementById("round-elapsed-text").textContent = `Время ответа: ${elapsedSec.toFixed(1)} с`;
+        }, 120);
+      }
+
+      function recordRoomScoreProgress(finished = false) {
+        if (!state.room) return;
+        const db = getLocalRoomsStore();
+        const r = db[state.room.code];
+        if (!r) return;
+
+        let baseSum = 0;
+        let speedSum = 0;
+        for (const q of QUESTIONS) {
+          baseSum += state.roundBasePoints[q.id] || 0;
+          speedSum += state.roundSpeedBonuses[q.id] || 0;
+        }
+        const totalScore = baseSum * 100 + speedSum;
+
+        const me = (r.participants || []).find(p => p.id === CLIENT_ID);
+        if (me) {
+          me.baseScore = baseSum;
+          me.speedBonus = speedSum;
+          me.totalScore = totalScore;
+          me.finished = finished;
+        }
+        broadcastRoomState(r);
+
+        if (!state.room.isHost && guestHostConn && guestHostConn.open && me) {
+          try {
+            guestHostConn.send({ type: "update_score", participant: me });
+          } catch (_) {}
+        }
+      }
+
+      /* ================= 5. НАВИГАЦИЯ, КВИЗ И ЛИДЕРБОРД ================= */
+      const screenStart = document.getElementById("screen-start");
+      const screenRoom = document.getElementById("screen-room");
+      const screenQuiz = document.getElementById("screen-quiz");
+      const screenResult = document.getElementById("screen-result");
+      const btnRestartTop = document.getElementById("btn-restart-top");
+      const btnToRooms = document.getElementById("btn-to-rooms");
+      const btnResume = document.getElementById("btn-resume");
+
+      function countAnsweredQuestions() {
+        return QUESTIONS.reduce((sum, q) => sum + (isQuestionAnswered(q, state.answers[q.id]) ? 1 : 0), 0);
+      }
+
+      function getCurrentQuestion() {
+        return QUESTIONS_BY_ID[state.questionOrder[state.currentIndex]] || QUESTIONS[0];
+      }
+
+      function switchScreen(target) {
+        if (hudTimerId && target !== "quiz") {
+          clearInterval(hudTimerId);
+          hudTimerId = null;
+        }
+        state.screen = target;
+        saveState();
+
+        screenStart.classList.toggle("hidden", target !== "start");
+        screenRoom.classList.toggle("hidden", target !== "room");
+        screenQuiz.classList.toggle("hidden", target !== "quiz");
+        screenResult.classList.toggle("hidden", target !== "result");
+
+        btnRestartTop.classList.toggle("hidden", target === "start" || target === "room");
+        btnToRooms.classList.toggle("hidden", !state.room || target === "room");
+
+        if (target === "start") {
+          btnResume.classList.toggle("hidden", countAnsweredQuestions() === 0);
+        } else if (target === "room") {
+          renderRoomScreen();
+        } else if (target === "quiz") {
+          renderQuestion();
+          startRoundHudTimer();
+        } else if (target === "result") {
+          renderResult();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function hideQuestionError() {
+        const err = document.getElementById("q-error");
+        err.classList.add("hidden");
+        err.textContent = "";
+        document.querySelectorAll(".field-error").forEach(el => el.classList.remove("field-error"));
+      }
+
+      function showQuestionError(msg, els = []) {
+        const err = document.getElementById("q-error");
+        err.textContent = msg;
+        err.classList.remove("hidden");
+        els.forEach(el => el.classList.add("field-error"));
+      }
+
+      function renderQuestion() {
+        hideQuestionError();
+        const q = getCurrentQuestion();
+        const ans = state.answers[q.id];
+        const answered = countAnsweredQuestions();
+        const pct = Math.round(((state.currentIndex + 1) / QUESTIONS.length) * 100);
+
+        document.getElementById("progress-label").textContent = state.room
+          ? `Раунд ${state.currentIndex + 1} из ${QUESTIONS.length}`
+          : `Вопрос ${state.currentIndex + 1} из ${QUESTIONS.length}`;
+        document.getElementById("progress-answered").textContent = `Отвечено: ${answered} из ${QUESTIONS.length}`;
+        const bar = document.getElementById("progress-bar");
+        bar.setAttribute("aria-valuenow", String(pct));
+        document.getElementById("progress-fill").style.width = `${pct}%`;
+
+        document.getElementById("q-type-badge").textContent = q.typeLabel;
+        const ptsWord = q.points === 1 ? "балл" : (q.points >= 2 && q.points <= 4 ? "балла" : "баллов");
+        document.getElementById("q-points-badge").textContent = `${q.points} ${ptsWord}`;
+        document.getElementById("q-prompt").textContent = `${state.currentIndex + 1}. ${q.prompt}`;
+
+        const body = document.getElementById("q-body");
+        body.innerHTML = "";
+
+        if (q.type === "single") {
+          const list = document.createElement("div");
+          list.className = "options-list";
+          list.setAttribute("role", "radiogroup");
+          q.options.forEach((optText, idx) => {
+            const selected = ans === idx;
+            const label = document.createElement("label");
+            label.className = "option-item" + (selected ? " selected" : "");
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `q_${q.id}`;
+            radio.checked = selected;
+            radio.addEventListener("change", () => {
+              state.answers[q.id] = idx;
+              saveState();
+              hideQuestionError();
+              list.querySelectorAll(".option-item").forEach((node, i) => node.classList.toggle("selected", i === idx));
+              document.getElementById("progress-answered").textContent = `Отвечено: ${countAnsweredQuestions()} из ${QUESTIONS.length}`;
+            });
+            const span = document.createElement("span");
+            span.textContent = optText;
+            label.append(radio, span);
+            list.appendChild(label);
+          });
+          body.appendChild(list);
+        } else if (q.type === "gap_single" || q.type === "gap_double_unordered") {
+          const wrap = document.createElement("div");
+          wrap.style.display = "flex";
+          wrap.style.flexDirection = "column";
+          wrap.style.gap = "12px";
+          q.blanks.forEach(blank => {
+            const group = document.createElement("div");
+            group.className = "field-group";
+            const lbl = document.createElement("label");
+            lbl.className = "field-label";
+            lbl.htmlFor = `gap_${q.id}_${blank.key}`;
+            lbl.textContent = blank.label;
+            const inp = document.createElement("input");
+            inp.type = q.id === 9 ? "number" : "text";
+            if (q.id === 9) { inp.inputMode = "numeric"; inp.min = "1"; inp.max = "150"; }
+            inp.className = "text-input";
+            inp.id = `gap_${q.id}_${blank.key}`;
+            inp.placeholder = blank.placeholder;
+            inp.value = ans?.[blank.key] || "";
+            inp.addEventListener("input", () => {
+              if (!state.answers[q.id] || typeof state.answers[q.id] !== "object") state.answers[q.id] = {};
+              state.answers[q.id][blank.key] = inp.value;
+              saveState();
+              hideQuestionError();
+              document.getElementById("progress-answered").textContent = `Отвечено: ${countAnsweredQuestions()} из ${QUESTIONS.length}`;
+            });
+            group.append(lbl, inp);
+            wrap.appendChild(group);
+          });
+          body.appendChild(wrap);
+        } else if (q.type === "table_match") {
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrap";
+          const table = document.createElement("table");
+          table.className = "match-table";
+          table.innerHTML = `<thead><tr><th>Описание</th><th style="width:230px;">Ветвь власти</th></tr></thead>`;
+          const tbody = document.createElement("tbody");
+          q.rows.forEach(row => {
+            const tr = document.createElement("tr");
+            const tdDesc = document.createElement("td");
+            tdDesc.textContent = row.description;
+            const tdSel = document.createElement("td");
+            const sel = document.createElement("select");
+            sel.className = "select-input";
+            sel.id = `tbl_${q.id}_${row.key}`;
+            sel.innerHTML = `<option value="">— Выберите вариант —</option>` + q.choices.map(ch =>
+              `<option value="${ch}" ${ans?.[row.key] === ch ? "selected" : ""}>${ch}</option>`
+            ).join("");
+            sel.addEventListener("change", () => {
+              if (!state.answers[q.id] || typeof state.answers[q.id] !== "object") state.answers[q.id] = { a: "", b: "", c: "" };
+              state.answers[q.id][row.key] = sel.value;
+              saveState();
+              hideQuestionError();
+              document.getElementById("progress-answered").textContent = `Отвечено: ${countAnsweredQuestions()} из ${QUESTIONS.length}`;
+            });
+            tdSel.appendChild(sel);
+            tr.append(tdDesc, tdSel);
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+          wrap.appendChild(table);
+          body.appendChild(wrap);
+        }
+
+        const btnPrev = document.getElementById("btn-prev");
+        btnPrev.classList.toggle("hidden", Boolean(state.room));
+        btnPrev.disabled = state.currentIndex === 0;
+        document.getElementById("btn-next").textContent = state.currentIndex === QUESTIONS.length - 1 ? "Завершить квиз" : "Ответить и далее";
+      }
+
+      function validateCurrentQuestion() {
+        const q = getCurrentQuestion();
+        const ans = state.answers[q.id];
+        if (q.type === "single") {
+          if (!isQuestionAnswered(q, ans)) {
+            showQuestionError("Выберите один из предложенных вариантов ответа, чтобы продолжить.");
+            return false;
+          }
+          return true;
+        }
+        if (q.type === "gap_single" || q.type === "gap_double_unordered") {
+          const invalid = q.blanks.map(b => (!String(ans?.[b.key] || "").trim() ? document.getElementById(`gap_${q.id}_${b.key}`) : null)).filter(Boolean);
+          if (invalid.length) {
+            showQuestionError("Заполните все обязательные поля перед переходом дальше.", invalid);
+            invalid[0].focus();
+            return false;
+          }
+          return true;
+        }
+        if (q.type === "table_match") {
+          const invalid = q.rows.map(r => (!String(ans?.[r.key] || "").trim() ? document.getElementById(`tbl_${q.id}_${r.key}`) : null)).filter(Boolean);
+          if (invalid.length) {
+            showQuestionError("Выберите ветвь власти для каждой строки таблицы.", invalid);
+            invalid[0].focus();
+            return false;
+          }
+          return true;
+        }
+        return true;
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderRoomResultsPanels() {
+        const podiumSection = document.getElementById("room-podium-section");
+        const lbSection = document.getElementById("room-leaderboard-section");
+        const speedStatCard = document.getElementById("stat-speed-card");
+        const btnBackLobby = document.getElementById("btn-back-to-room-lobby");
+
+        if (!state.room) {
+          podiumSection.classList.add("hidden");
+          lbSection.classList.add("hidden");
+          speedStatCard.classList.add("hidden");
+          btnBackLobby.classList.add("hidden");
+          return;
+        }
+
+        const db = getLocalRoomsStore();
+        const freshRoom = db[state.room.code] || state.room;
+        const ranked = (freshRoom.participants || [])
+          .slice()
+          .sort((a, b) => (b.totalScore - a.totalScore) || (b.baseScore - a.baseScore));
+
+        podiumSection.classList.remove("hidden");
+        const podiumGrid = document.getElementById("podium-grid");
+        podiumGrid.innerHTML = "";
+        const top3 = ranked.slice(0, 3);
+        const placeLabels = ["1 место", "2 место", "3 место"];
+
+        top3.forEach((player, idx) => {
+          const card = document.createElement("div");
+          card.className = `podium-card place-${idx + 1}`;
+          card.innerHTML = `
+            <span class="medal-badge">${placeLabels[idx]}</span>
+            <div class="avatar-circle">${renderAvatarSvg(player.avatar, 88)}</div>
+            <strong style="font-size: 1.02rem;">${escapeHtml(player.name)}</strong>
+            <div style="font-weight: 800; color: var(--primary); font-size: 1.15rem;">${player.totalScore} очков</div>
+            <span class="muted" style="font-size: 0.82rem;">Баллы: ${player.baseScore} · Скорость: +${player.speedBonus}</span>
+          `;
+          podiumGrid.appendChild(card);
+        });
+
+        speedStatCard.classList.remove("hidden");
+        btnBackLobby.classList.remove("hidden");
+        lbSection.classList.remove("hidden");
+
+        const isHost = freshRoom.hostId === CLIENT_ID;
+        document.getElementById("leaderboard-heading").textContent = isHost
+          ? "Лидерборд и полные результаты участников (панель создателя)"
+          : "Лидерборд комнаты";
+        document.getElementById("leaderboard-role-badge").textContent = isHost
+          ? "Детальный отчёт ведущего"
+          : "Рейтинг участников";
+
+        const theadRow = document.getElementById("leaderboard-thead-row");
+        const tbody = document.getElementById("leaderboard-tbody");
+
+        if (isHost) {
+          theadRow.innerHTML = `
+            <th>Место</th>
+            <th>Участник</th>
+            <th>Базовые баллы</th>
+            <th>Бонус скорости</th>
+            <th>Итого очков</th>
+            <th>Статус</th>
+          `;
+          tbody.innerHTML = ranked.map((p, idx) => `
+            <tr class="${p.id === CLIENT_ID ? "me-row" : ""}">
+              <td><strong>#${idx + 1}</strong></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="avatar-circle sm">${renderAvatarSvg(p.avatar, 40)}</span>
+                  <span>${escapeHtml(p.name)} ${p.isHost ? "(Ведущий)" : ""}</span>
+                </div>
+              </td>
+              <td>${p.baseScore} / ${TOTAL_POINTS}</td>
+              <td>+${p.speedBonus}</td>
+              <td><strong>${p.totalScore}</strong></td>
+              <td>${p.finished ? "Завершил" : "В процессе..."}</td>
+            </tr>
+          `).join("");
+        } else {
+          theadRow.innerHTML = `
+            <th>Место</th>
+            <th>Участник</th>
+            <th>Итого очков</th>
+            <th>Статус</th>
+          `;
+          tbody.innerHTML = ranked.map((p, idx) => `
+            <tr class="${p.id === CLIENT_ID ? "me-row" : ""}">
+              <td><strong>#${idx + 1}</strong></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="avatar-circle sm">${renderAvatarSvg(p.avatar, 40)}</span>
+                  <span>${escapeHtml(p.name)} ${p.id === CLIENT_ID ? "(вы)" : ""}</span>
+                </div>
+              </td>
+              <td><strong>${p.totalScore}</strong></td>
+              <td>${p.finished ? "Завершил" : "В процессе..."}</td>
+            </tr>
+          `).join("");
+        }
+      }
+
+      function renderResult() {
+        let earnedTotal = 0;
+        let fullCorrect = 0;
+        let notFull = 0;
+        const list = document.getElementById("review-list");
+        list.innerHTML = "";
+
+        state.questionOrder.forEach((qId, idx) => {
+          const q = QUESTIONS_BY_ID[qId];
+          const ev = evaluateQuestion(q, state.answers[q.id]);
+          earnedTotal += ev.earned;
+          if (ev.status === "ok") fullCorrect += 1;
+          else notFull += 1;
+
+          const show = state.reviewFilter === "all" || (state.reviewFilter === "ok" && ev.status === "ok") || (state.reviewFilter === "wrong" && ev.status !== "ok");
+          if (!show) return;
+
+          const badgeText = ev.status === "ok" ? `✓ Верно (${ev.earned} / ${ev.max})` : ev.status === "partial" ? `◐ Частично (${ev.earned} / ${ev.max})` : `✕ Неверно (${ev.earned} / ${ev.max})`;
+          const item = document.createElement("div");
+          item.className = `review-item ${ev.status}`;
+          item.innerHTML = `
+            <div class="review-head"><span>${idx + 1}. ${escapeHtml(q.prompt)}</span><span>${badgeText}</span></div>
+            <p class="review-line"><strong>Ваш ответ:</strong> ${escapeHtml(ev.userText)}</p>
+            <p class="review-line"><strong>Правильный ответ:</strong> ${escapeHtml(ev.correctText)}</p>
+          `;
+          list.appendChild(item);
+        });
+
+        const pct = Math.round((earnedTotal / TOTAL_POINTS) * 100);
+        const speedTotal = Object.values(state.roundSpeedBonuses).reduce((a, b) => a + b, 0);
+
+        if (state.room) {
+          const totalWithSpeed = earnedTotal * 100 + speedTotal;
+          document.getElementById("res-score-label").textContent = "Ваши итоговые очки";
+          document.getElementById("res-score").textContent = `${totalWithSpeed}`;
+          document.getElementById("res-speed-bonus").textContent = `+${speedTotal}`;
+          document.getElementById("result-summary-text").textContent =
+            `Ваш результат: ${totalWithSpeed} очков (базовые баллы: ${earnedTotal} из ${TOTAL_POINTS}, бонус за скорость: +${speedTotal}).`;
+        } else {
+          document.getElementById("res-score-label").textContent = "Общий результат (баллы)";
+          document.getElementById("res-score").textContent = `${earnedTotal} / ${TOTAL_POINTS}`;
+          document.getElementById("result-summary-text").textContent =
+            `Вы набрали ${earnedTotal} из ${TOTAL_POINTS} баллов (${pct}%). Полностью верных ответов: ${fullCorrect}, с ошибками или неполных: ${notFull}.`;
+        }
+
+        document.getElementById("res-percent").textContent = `${pct}%`;
+        document.getElementById("res-correct-count").textContent = `${fullCorrect} из ${QUESTIONS.length}`;
+        document.getElementById("res-wrong-count").textContent = `${notFull} из ${QUESTIONS.length}`;
+
+        renderRoomResultsPanels();
+      }
+
+      function startSoloAttempt() {
+        destroyPeerNetwork();
+        clearRoomSession();
+        state.room = null;
+        state.roundSpeedBonuses = {};
+        state.roundBasePoints = {};
+        state.questionOrder = shuffleArray(createDefaultOrder());
+        state.answers = createEmptyAnswers();
+        state.currentIndex = 0;
+        state.reviewFilter = "all";
+        switchScreen("quiz");
+      }
+
+      /* ================= 6. СОБЫТИЯ ================= */
+      const urlInput = document.getElementById("quiz-public-url");
+      urlInput.value = window.location.href.split("?")[0].split("#")[0];
+
+      document.getElementById("btn-copy-url").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(urlInput.value);
+          const fb = document.getElementById("copy-feedback");
+          fb.classList.remove("hidden");
+          setTimeout(() => fb.classList.add("hidden"), 2200);
+        } catch (_) {
+          urlInput.select();
+        }
+      });
+
+      document.getElementById("btn-toggle-create-pass").addEventListener("click", (e) => {
+        const inp = document.getElementById("custom-room-password-input");
+        const isPw = inp.type === "password";
+        inp.type = isPw ? "text" : "password";
+        e.currentTarget.textContent = isPw ? "Скрыть" : "Показать";
+      });
+
+      document.getElementById("btn-toggle-join-pass").addEventListener("click", (e) => {
+        const inp = document.getElementById("room-password-input");
+        const isPw = inp.type === "password";
+        inp.type = isPw ? "text" : "password";
+        e.currentTarget.textContent = isPw ? "Скрыть" : "Показать";
+      });
+
+      document.getElementById("btn-toggle-room-pass").addEventListener("click", () => {
+        roomPasswordVisible = !roomPasswordVisible;
+        renderRoomScreen();
+      });
+
+      document.getElementById("btn-copy-pass").addEventListener("click", async () => {
+        const plainPass = state.room?.roomPasswordPlain || loadRoomSession()?.roomPasswordPlain || "";
+        if (!plainPass) return;
+        try {
+          await navigator.clipboard.writeText(plainPass);
+          const fb = document.getElementById("room-copy-feedback");
+          fb.textContent = "Пароль комнаты скопирован";
+          fb.classList.remove("hidden");
+          setTimeout(() => fb.classList.add("hidden"), 2000);
+        } catch (_) {}
+      });
+
+      document.getElementById("btn-start").addEventListener("click", startSoloAttempt);
+      btnResume.addEventListener("click", () => {
+        state.room = null;
+        switchScreen("quiz");
+      });
+      btnToRooms.addEventListener("click", () => switchScreen("room"));
+      btnRestartTop.addEventListener("click", () => {
+        destroyPeerNetwork();
+        clearRoomSession();
+        state.room = null;
+        state.questionOrder = createDefaultOrder();
+        state.answers = createEmptyAnswers();
+        state.currentIndex = 0;
+        switchScreen("start");
+      });
+
+      const btnCreateRoom = document.getElementById("btn-create-room");
+      btnCreateRoom.addEventListener("click", () => {
+        if (isCreatingRoom) return;
+        clearLobbyError();
+        const hostName = document.getElementById("host-name-input").value.trim();
+        const title = document.getElementById("room-title-input").value.trim() || "Викторина: Избирательное право";
+        const rawCode = document.getElementById("custom-room-code-input").value.trim();
+        const sanitizedCode = sanitizeCustomCode(rawCode);
+        const passwordPlain = document.getElementById("custom-room-password-input").value;
+
+        if (!hostName) {
+          showLobbyError("Укажите ваше имя, чтобы создать комнату.");
+          return;
+        }
+        if (rawCode && sanitizedCode.length < 4) {
+          showLobbyError("Свой код комнаты должен содержать не менее 4 символов (латинские буквы и цифры).");
+          return;
+        }
+        if (!passwordPlain || passwordPlain.trim().length < 3) {
+          showLobbyError("Придумайте пароль для комнаты (минимум 3 символа), чтобы участники могли войти.");
+          return;
+        }
+
+        isCreatingRoom = true;
+        btnCreateRoom.disabled = true;
+        setRoomLoading(true, "Создаём личную комнату и защищаем паролем...");
+        try {
+          const res = createRoomRecord(hostName, title, sanitizedCode, passwordPlain.trim());
+          if (res.error) {
+            showLobbyError(res.error);
+            return;
+          }
+          roomPasswordVisible = true;
+          state.room = {
+            ...toPublicRoomView(res.room),
+            roomPasswordPlain: passwordPlain.trim(),
+            isHost: true
+          };
+          switchScreen("room");
+        } catch (_) {
+          showLobbyError("Не удалось создать комнату. Попробуйте снова.");
+        } finally {
+          isCreatingRoom = false;
+          btnCreateRoom.disabled = false;
+          setRoomLoading(false);
+        }
+      });
+
+      const btnJoinRoom = document.getElementById("btn-join-room");
+      btnJoinRoom.addEventListener("click", () => {
+        clearLobbyError();
+        const guestName = document.getElementById("guest-name-input").value.trim();
+        const parsed = parseJoinInput(document.getElementById("room-code-input").value);
+        const passwordPlain = document.getElementById("room-password-input").value;
+
+        if (!guestName) {
+          showLobbyError("Укажите ваше имя перед входом в комнату.");
+          return;
+        }
+        if (!parsed.code || parsed.code.length < 4) {
+          showLobbyError("Введите корректный код комнаты (от 4 символов) или ссылку-приглашение.");
+          return;
+        }
+        if (!passwordPlain || !passwordPlain.trim()) {
+          showLobbyError("Введите пароль комнаты, который задал создатель.");
+          return;
+        }
+
+        btnJoinRoom.disabled = true;
+        setRoomLoading(true, "Проверяем код и пароль комнаты...");
+        joinRoomRecord(parsed.code, guestName, passwordPlain.trim(), parsed.embeddedRoom, (res) => {
+          btnJoinRoom.disabled = false;
+          setRoomLoading(false);
+          if (res.error) {
+            showLobbyError(res.error);
+            return;
+          }
+          state.room = {
+            ...toPublicRoomView(res.room),
+            roomPasswordPlain: res.room.hostId === CLIENT_ID ? (res.room.roomPasswordPlain || passwordPlain.trim()) : "",
+            isHost: res.room.hostId === CLIENT_ID
+          };
+          switchScreen("room");
+        });
+      });
+
+      const btnStartHost = document.getElementById("btn-host-start-quiz");
+      btnStartHost.addEventListener("click", () => {
+        clearRoomError();
+        if (isStartingQuiz || state.connectionLost) return;
+        if (!state.room || !state.room.isHost) {
+          showRoomError("Отклонено: запустить тест может только ведущий.");
+          return;
+        }
+        isStartingQuiz = true;
+        renderRoomScreen();
+        setRoomLoading(true, "Запускаем тест для всех участников...");
+
+        const db = getLocalRoomsStore();
+        const storedRoom = db[state.room.code];
+        const token = storedRoom?.hostToken || null;
+        const actionId = nextActionId("start");
+
+        if (storedRoom && storedRoom.hostId === CLIENT_ID) {
+          const res = serverStartRoomQuiz(state.room.code, CLIENT_ID, token, actionId);
+          isStartingQuiz = false;
+          setRoomLoading(false);
+          if (res.error) {
+            showRoomError(res.error);
+            renderRoomScreen();
+            return;
+          }
+          syncRoomFromStore(state.room.code);
+        } else if (guestHostConn && guestHostConn.open) {
+          guestHostConn.send({ type: "start_quiz_request", actorId: CLIENT_ID, hostToken: token, actionId });
+          setTimeout(() => {
+            isStartingQuiz = false;
+            setRoomLoading(false);
+            renderRoomScreen();
+          }, 400);
+        } else {
+          isStartingQuiz = false;
+          setRoomLoading(false);
+          showRoomError("Не удалось отправить запрос запуска: нет связи с комнатой.");
+          renderRoomScreen();
+        }
+      });
+
+      document.getElementById("btn-host-close-room").addEventListener("click", () => {
+        clearRoomError();
+        if (!state.room || !state.room.isHost || state.connectionLost) return;
+        const db = getLocalRoomsStore();
+        const storedRoom = db[state.room.code];
+        const res = serverCloseRoom(state.room.code, CLIENT_ID, storedRoom?.hostToken || null, nextActionId("close"));
+        if (res.error) {
+          showRoomError(res.error);
+          return;
+        }
+        syncRoomFromStore(state.room.code);
+      });
+
+      document.getElementById("btn-reconnect-room").addEventListener("click", () => {
+        clearRoomError();
+        if (!state.room) return;
+        setRoomLoading(true, "Восстанавливаем соединение с комнатой...");
+        state.connectionLost = false;
+        restoreRoomSessionOnLoad();
+        setRoomLoading(false);
+      });
+
+      document.getElementById("btn-leave-room").addEventListener("click", () => {
+        if (state.room) {
+          const wasHost = Boolean(state.room.isHost);
+          const code = state.room.code;
+          serverLeaveRoom(code, CLIENT_ID, wasHost, nextActionId("leave"));
+          if (guestHostConn && guestHostConn.open) {
+            try { guestHostConn.send({ type: "leave_room", clientId: CLIENT_ID, actionId: nextActionId("leave_p2p") }); } catch (_) {}
+          }
+        }
+        destroyPeerNetwork();
+        clearRoomSession();
+        state.room = null;
+        state.connectionLost = false;
+        switchScreen("start");
+      });
+
+      document.getElementById("btn-back-to-room-lobby").addEventListener("click", () => {
+        if (state.room) switchScreen("room");
+        else switchScreen("start");
+      });
+
+      document.getElementById("btn-copy-code").addEventListener("click", async () => {
+        if (!state.room?.code) return;
+        try {
+          await navigator.clipboard.writeText(state.room.code);
+          const fb = document.getElementById("room-copy-feedback");
+          fb.textContent = "Код комнаты скопирован";
+          fb.classList.remove("hidden");
+          setTimeout(() => fb.classList.add("hidden"), 2000);
+        } catch (_) {}
+      });
+
+      document.getElementById("btn-copy-invite").addEventListener("click", async () => {
+        const inv = document.getElementById("room-invite-url");
+        try {
+          await navigator.clipboard.writeText(inv.value);
+          const fb = document.getElementById("room-copy-feedback");
+          fb.textContent = "Ссылка-приглашение скопирована (для входа понадобится пароль комнаты)";
+          fb.classList.remove("hidden");
+          setTimeout(() => fb.classList.add("hidden"), 2500);
+        } catch (_) {
+          inv.select();
+        }
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        if (state.room) return;
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          saveState();
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        if (!validateCurrentQuestion()) return;
+
+        if (state.room) {
+          const q = getCurrentQuestion();
+          const ev = evaluateQuestion(q, state.answers[q.id]);
+          const elapsedSec = (performance.now() - state.roundStartTime) / 1000;
+          const speedBonus = computeSpeedBonus(elapsedSec, ev.earned > 0);
+          state.roundBasePoints[q.id] = ev.earned;
+          state.roundSpeedBonuses[q.id] = speedBonus;
+        }
+
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          if (state.room) {
+            recordRoomScoreProgress(false);
+          }
+          state.currentIndex += 1;
+          saveState();
+          renderQuestion();
+          if (state.room) {
+            startRoundHudTimer();
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          if (state.room) {
+            recordRoomScoreProgress(true);
+          }
+          switchScreen("result");
+        }
+      });
+
+      document.getElementById("btn-retry").addEventListener("click", () => {
+        if (state.room && state.room.isHost) {
+          const db = getLocalRoomsStore();
+          const r = db[state.room.code];
+          if (r && r.status !== ROOM_STATES.CLOSED) {
+            r.status = ROOM_STATES.WAITING;
+            r.startedAt = 0;
+            r.questionOrder = shuffleArray(createDefaultOrder());
+            r.participants.forEach(p => {
+              p.baseScore = 0;
+              p.speedBonus = 0;
+              p.totalScore = 0;
+              p.finished = false;
+            });
+            broadcastRoomState(r);
+          }
+          syncRoomFromStore(state.room.code);
+          switchScreen("room");
+        } else {
+          startSoloAttempt();
+        }
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.reviewFilter = btn.dataset.filter || "all";
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+          renderResult();
+        });
+      });
+
+      const modalEl = document.getElementById("invite-password-modal");
+      const modalErrEl = document.getElementById("modal-pass-error");
+
+      function openInviteModal(code, embeddedRoom) {
+        pendingInviteContext = { code, embeddedRoom };
+        document.getElementById("room-code-input").value = window.location.href;
+        const roomTitle = embeddedRoom?.title ? ` «${embeddedRoom.title}»` : ` «${code}»`;
+        document.getElementById("invite-modal-desc").textContent =
+          `Комната${roomTitle} защищена паролем. Введите ваше имя и пароль создателя комнаты.`;
+        document.getElementById("modal-guest-name").value = document.getElementById("guest-name-input").value || "";
+        document.getElementById("modal-room-password").value = "";
+        modalErrEl.classList.add("hidden");
+        modalErrEl.textContent = "";
+        modalEl.classList.remove("hidden");
+      }
+
+      document.getElementById("btn-modal-cancel").addEventListener("click", () => {
+        modalEl.classList.add("hidden");
+        pendingInviteContext = null;
+      });
+
+      document.getElementById("btn-modal-submit").addEventListener("click", () => {
+        if (!pendingInviteContext) return;
+        const nameVal = document.getElementById("modal-guest-name").value.trim();
+        const passVal = document.getElementById("modal-room-password").value.trim();
+        modalErrEl.classList.add("hidden");
+
+        if (!nameVal) {
+          modalErrEl.textContent = "Укажите ваше имя.";
+          modalErrEl.classList.remove("hidden");
+          return;
+        }
+        if (!passVal) {
+          modalErrEl.textContent = "Введите пароль комнаты.";
+          modalErrEl.classList.remove("hidden");
+          return;
+        }
+
+        const submitBtn = document.getElementById("btn-modal-submit");
+        submitBtn.disabled = true;
+        joinRoomRecord(
+          pendingInviteContext.code,
+          nameVal,
+          passVal,
+          pendingInviteContext.embeddedRoom,
+          (res) => {
+            submitBtn.disabled = false;
+            if (res.error) {
+              modalErrEl.textContent = res.error;
+              modalErrEl.classList.remove("hidden");
+              return;
+            }
+            modalEl.classList.add("hidden");
+            state.room = {
+              ...toPublicRoomView(res.room),
+              roomPasswordPlain: res.room.hostId === CLIENT_ID ? (res.room.roomPasswordPlain || passVal) : "",
+              isHost: res.room.hostId === CLIENT_ID
+            };
+            pendingInviteContext = null;
+            switchScreen("room");
+          }
+        );
+      });
+
+            initAvatarBuilder();
+
+      const params = new URLSearchParams(window.location.search);
+      const initialRoomParam = params.get("room");
+      const initialDataParam = params.get("d");
+
+      loadState();
+      if (!restoreRoomSessionOnLoad()) {
+        switchScreen(state.screen);
+        if (initialRoomParam) {
+          const cleanCode = sanitizeCustomCode(initialRoomParam);
+          const embedded = decodeRoomPayload(initialDataParam);
+          openInviteModal(cleanCode, embedded);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
